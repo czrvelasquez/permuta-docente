@@ -1,0 +1,2802 @@
+Quiero que actúes como arquitecto senior de frontend, UX lead, integrador con Google Apps Script y especialista en productos no-code / low-code embebidos en Framer.
+
+Voy a darte el código completo actual de una web app llamada Permuta Docente Yucatán, construida como un embed para Framer usando:
+
+React 18 UMD
+
+ReactDOM UMD
+
+Babel standalone
+
+un solo bloque <script type="text/babel">
+
+sin bundler
+
+sin imports externos adicionales
+
+sin backend tradicional
+
+pensada para funcionar dentro de un componente Embed en Framer
+
+CONTEXTO DEL PROYECTO
+
+Esta app ya existe como demo visual, pero ahora necesito convertirla en una versión funcional conectada a Google Apps Script + Google Sheets/AppSheet.
+
+El proyecto ya no debe manejar contacto directo entre docentes, porque eso fue considerado riesgoso por parte del SNTE, ya que podría dar pie a cobros indebidos por permuta, lo cual está estrictamente prohibido.
+
+La app debe representar por igual a:
+
+SNTE Sección 33
+
+SNTE Sección 57
+
+Ambas deben aparecer con el mismo peso en textos, flujo y lógica.
+
+OBJETIVO GENERAL
+
+Quiero que tomes mi código actual y lo conviertas en una versión mucho más avanzada, pero siempre entregando el resultado final como un solo código embed completo, listo para copiar y pegar en Framer, exactamente en el mismo estilo en que te lo voy a pasar.
+
+FORMATO DE ENTREGA OBLIGATORIO
+
+Tu respuesta final debe ser únicamente:
+
+El código completo actualizado
+
+Listo para copiar y pegar
+
+Manteniendo la estructura embebible:
+
+<div id="..."></div>
+
+<script src="...react..."></script>
+
+<script src="...react-dom..."></script>
+
+<script src="...babel..."></script>
+
+<script type="text/babel"> ... </script>
+
+MUY IMPORTANTE
+
+No me des explicaciones largas
+
+No me des fragmentos
+
+No me des pseudocódigo
+
+No me des partes separadas
+
+No omitas nada
+
+Quiero el archivo completo final
+
+Todo debe quedar funcional y coherente
+
+REQUERIMIENTOS FUNCIONALES NUEVOS
+1. ELIMINAR CONTACTO DIRECTO ENTRE DOCENTES
+
+Actualmente la app simula que cuando hay match se puede ver el contacto del otro docente.
+
+Eso debe desaparecer por completo.
+
+Ya no debe existir:
+
+ver WhatsApp del otro docente
+
+ver correo del otro docente
+
+“abrir chat demo”
+
+desbloqueo de contacto directo
+
+ningún flujo que exponga datos de la contraparte
+
+En su lugar, cuando exista coincidencia relevante:
+
+Debe mostrarse un flujo de “Coincidencia canalizada a revisión sindical” o lenguaje similar.
+
+El nuevo flujo debe:
+
+indicar que la coincidencia fue detectada
+
+explicar que el caso será revisado por el canal institucional
+
+dejar claro que la interacción debe darse mediante la representación sindical
+
+reforzar que no deben hacerse pagos, depósitos ni acuerdos privados
+
+2. CAMBIAR MUNICIPIOS POR LÓGICA DE ZONAS
+
+La app antes usaba municipio como núcleo principal.
+
+Ahora quiero que la lógica principal sea:
+
+Sección sindical
+
+Municipio actual
+
+Zona actual
+
+Centro de trabajo / escuela actual
+
+Municipio deseado
+
+Zona deseada
+
+Radio de búsqueda
+
+y si aplica, referencias como “Zona 32 - Mérida Norte”
+
+Importante:
+
+No inventes un catálogo oficial complejo de zonas si no existe en el código.
+Mejor usa una estructura prudente que soporte:
+
+municipio actual
+
+zona actual
+
+centro de trabajo
+
+municipio deseado
+
+zona deseada
+
+Puedes dejar las zonas como:
+
+inputs de texto
+o
+
+un catálogo demo razonable
+
+Pero debe sentirse realista, útil y coherente.
+
+3. AGREGAR SECCIÓN SINDICAL EN EL FORMULARIO
+
+Debe agregarse un campo obligatorio:
+
+Sección sindical
+
+SNTE Sección 33
+
+SNTE Sección 57
+
+Este campo debe:
+
+estar presente en onboarding
+
+influir en el guardado de datos
+
+poder usarse para lógica futura de AppSheet / dashboard / filtrado
+
+4. AGREGAR CAMPOS IMPORTANTES AL REGISTRO
+
+Quiero que el formulario capture y guarde por lo menos lo siguiente:
+
+Datos personales / CRM
+
+nombre completo
+
+WhatsApp
+
+correo electrónico
+
+último grado de estudios
+
+consentimiento para recibir información académica
+
+Datos operativos de permuta
+
+sección sindical
+
+nivel educativo
+
+función
+
+turno
+
+sostenimiento
+
+tipo de plaza
+
+municipio actual
+
+zona actual
+
+centro de trabajo / escuela actual
+
+municipio deseado
+
+zona deseada
+
+radio de búsqueda
+
+Opcional pero útil
+
+antigüedad
+
+observaciones
+
+acepta alertas
+
+5. INTEGRACIÓN CON GOOGLE APPS SCRIPT
+
+La app debe quedar preparada para integrarse con Google Apps Script Web App.
+
+Quiero que dejes una constante fácil de localizar como:
+const APPS_SCRIPT_URL = "PEGAR_AQUI_TU_URL_DE_APPS_SCRIPT";
+
+La app debe usar fetch() para enviar datos a Apps Script.
+
+Debe quedar preparada para acciones como:
+
+registrar usuario
+
+registrar solicitud de permuta
+
+consultar coincidencias
+
+crear evento de match / coincidencia supervisada
+
+pausar solicitud
+
+reactivar solicitud
+
+eliminar solicitud
+
+Si no hay URL configurada:
+
+La app debe seguir funcionando en modo demo sin romperse.
+
+6. SOPORTE PARA MODO DEMO Y MODO CONECTADO
+
+Quiero que la app tenga una lógica clara para:
+
+Modo demo
+
+Si no existe APPS_SCRIPT_URL o está vacío:
+
+usar datos mock
+
+seguir siendo navegable
+
+mostrar coincidencias demo
+
+permitir probar la experiencia sin errores
+
+Modo conectado
+
+Si sí existe APPS_SCRIPT_URL:
+
+usar fetch()
+
+intentar registrar datos reales
+
+intentar consultar coincidencias reales
+
+manejar errores con toasts elegantes
+
+no romper toda la interfaz si falla la conexión
+
+7. SOLICITUDES ACTIVAS Y CONTROL DE ESTADO
+
+La lógica debe quedar alineada a una plataforma real donde las solicitudes siguen vigentes hasta que el usuario decida pausarlas o eliminarlas.
+
+Quiero soporte conceptual y visual para estados como:
+
+activa
+
+en revisión
+
+pausada
+
+concretada
+
+eliminada
+
+En la interfaz:
+
+Debe existir una forma de que el usuario entienda que su solicitud:
+
+puede permanecer activa
+
+puede actualizarse
+
+puede pausarse
+
+puede eliminarse
+
+No hace falta un panel complejo de usuario autenticado, pero sí una UX coherente y un modelo preparado.
+
+8. CAMBIAR EL CONCEPTO DE “MATCH”
+
+El lenguaje de la app debe evolucionar de “match” romántico / directo a algo más institucional.
+
+Prefiero términos como:
+
+coincidencia compatible
+
+coincidencia detectada
+
+revisión sindical
+
+canalización institucional
+
+caso enviado a revisión
+
+Puedes seguir usando la palabra “coincidencia”, pero evita que se sienta como una red social o chat entre personas.
+
+9. EVENTO DE COINCIDENCIA SUPERVISADA
+
+Cuando una coincidencia importante ocurra, la app debe poder:
+
+lanzar un evento por fetch() a Apps Script
+
+registrar el caso
+
+mostrar un modal nuevo explicando:
+
+que la coincidencia fue detectada
+
+que no se comparte contacto directo
+
+que el siguiente paso será coordinado institucionalmente
+
+que no deben hacerse pagos
+
+que la reunión o seguimiento debe ser por vía institucional
+
+Importante:
+
+No quiero el modal viejo de “ver contacto”.
+
+Quiero un modal nuevo, elegante, institucional y seguro.
+
+10. FAQ Y TEXTOS ACTUALIZADOS
+
+Debes actualizar los textos del sitio para reflejar esta nueva lógica.
+
+FAQ debe cambiar para responder cosas como:
+
+ya no se comparte el contacto directo del otro docente
+
+las coincidencias relevantes se canalizan institucionalmente
+
+el sistema no autoriza permutas por sí mismo
+
+el SNTE Sección 33 y 57 participan por igual
+
+los datos personales están protegidos
+
+la plataforma también puede servir para seguimiento institucional
+
+11. BENEFICIO COMERCIAL / CRM SIN ARRUINAR LA UX
+
+Quiero que la app también funcione como captación de leads educativos para nosotros, pero sin que se sienta invasiva.
+
+Debe existir una casilla clara para:
+
+“Deseo recibir información sobre cursos, diplomados, maestrías, doctorados y otros programas de formación académica.”
+
+Esta casilla:
+
+debe guardarse
+
+debe integrarse al payload enviado a Apps Script
+
+debe sentirse profesional y opcional
+
+12. PREPARACIÓN PARA APPSHEET / DASHBOARD
+
+No quiero que construyas AppSheet, pero sí que dejes el frontend preparado para convivir con una base organizada para AppSheet y dashboard.
+
+Por eso el modelo de datos debe ser limpio y estructurado.
+
+Piensa en entidades tipo:
+
+usuario
+
+solicitud_permuta
+
+coincidencia_evento
+
+estado_solicitud
+
+REQUERIMIENTOS DE UX / DISEÑO
+13. MANTENER EL BUEN NIVEL VISUAL DEL ONEPAGER
+
+La app ya tiene buen diseño y no quiero que lo arruines.
+
+Debes conservar:
+
+estética moderna
+
+hero potente
+
+cards bonitas
+
+stepper atractivo
+
+badges
+
+modales bien diseñados
+
+estilo institucional
+
+Pero sí quiero que se vea:
+
+más seria
+
+más sindical
+
+más segura
+
+más orientada a control institucional
+
+14. NO METER LIBRERÍAS NUEVAS COMPLEJAS
+
+Como esto corre en Framer Embed con React UMD + Babel standalone:
+
+evita librerías nuevas complicadas
+
+evita dependencias que requieran bundler
+
+mantén todo autocontenido
+
+si necesitas helpers, escríbelos en el mismo archivo
+
+15. CÓDIGO LIMPIO Y RESISTENTE
+
+Quiero que el código final:
+
+sea claro
+
+tenga estructura modular interna
+
+mantenga componentes reutilizables
+
+tenga manejo de errores razonable
+
+no se rompa si falla Apps Script
+
+use fallbacks seguros
+
+no exponga secretos
+
+No pongas secretos reales.
+No pongas tokens reales.
+No pongas credenciales reales.
+
+REQUERIMIENTOS TÉCNICOS ESPECÍFICOS
+16. NECESITO FUNCIONES PREPARADAS PARA APPS SCRIPT
+
+Dentro del frontend, quiero que existan helpers claros, por ejemplo:
+
+postToAppsScript(action, payload)
+
+registerLeadAndRequest(data)
+
+fetchMatches(data)
+
+createSupervisedMatch(payload)
+
+updateRequestStatus(payload)
+
+Puedes renombrarlas mejor si quieres, pero quiero una arquitectura parecida.
+
+17. PERSISTENCIA LOCAL BÁSICA
+
+Aunque la app se conecte a Apps Script, me gustaría que también tenga cierta persistencia local simple usando localStorage para:
+
+recordar últimos datos del usuario
+
+no perder el formulario si recarga
+
+recordar la vista o estado básico si es prudente
+
+Hazlo sin complicar demasiado el flujo.
+
+18. CAMBIAR EL HERO Y MENSAJES PRINCIPALES
+
+Quiero que el landing ya no prometa “contacto directo”, sino algo como:
+
+búsqueda más ordenada
+
+coincidencias compatibles
+
+canal institucional
+
+seguridad
+
+acompañamiento
+
+protección contra intermediación indebida
+
+19. AJUSTAR LA VISTA DE COINCIDENCIAS
+
+La vista de coincidencias debe:
+
+seguir siendo atractiva
+
+mantener filtros
+
+mostrar compatibilidad
+
+mostrar sección / zona / municipio / nivel / turno / sostenimiento según convenga
+
+NO mostrar datos sensibles
+
+NO mostrar contacto
+
+permitir expresar interés o enviar a revisión
+
+soportar reporte
+
+20. NUEVO MODAL PRINCIPAL DE COINCIDENCIA
+
+En vez de ContactModal, crea un modal nuevo tipo:
+
+SupervisedMatchModal
+
+InstitutionalReviewModal
+o mejor nombre
+
+Debe explicar:
+
+coincidencia detectada
+
+revisión institucional
+
+protección de identidad
+
+pasos siguientes
+
+aviso de seguridad
+
+no pagos / no acuerdos privados
+
+seguimiento por canal institucional
+
+Además, debe poder disparar la integración de prueba a Apps Script.
+
+COMPORTAMIENTO ESPERADO DEL RESULTADO
+
+Cuando termines, quiero que el código resultante:
+
+siga funcionando embebido en Framer
+
+se vea profesional
+
+se sienta más real y más institucional
+
+capture datos útiles
+
+esté preparado para Apps Script
+
+soporte modo demo
+
+elimine contacto directo
+
+incorpore SNTE 33 y 57 por igual
+
+esté listo para evolucionar hacia AppSheet y dashboard
+
+INSTRUCCIÓN FINAL DE SALIDA
+
+Cuando te pase el código actual completo:
+
+Tu tarea será:
+
+editarlo
+
+transformarlo completo
+
+devolverme únicamente el código final completo
+
+listo para copiar y pegar
+
+sin explicaciones adicionales
+
+Si necesitas agregar constantes, helpers, nuevos componentes o reestructurar bloques completos, hazlo.
+
+Pero siempre devuélveme el archivo entero completo, no fragmentos.
+
+<div id="permuta-docente-yucatan-root"></div>
+
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║        PERMUTA DOCENTE YUCATÁN — EMBED PARA FRAMER          ║
+   ║   Versión completa, lista para copiar y pegar en Embed      ║
+   ╚══════════════════════════════════════════════════════════════╝ */
+
+/* ═══════════════════════════════════════════════════════════════
+   ICONOS SEGUROS PARA EMBED
+═══════════════════════════════════════════════════════════════ */
+const iconStyleBase = {
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  lineHeight: 1,
+  flexShrink: 0,
+};
+
+function makeIcon(symbol) {
+  return function Icon({ size = 16, style = {} }) {
+    return (
+      <span
+        style={{
+          ...iconStyleBase,
+          fontSize: size,
+          width: size,
+          height: size,
+          ...style,
+        }}
+      >
+        {symbol}
+      </span>
+    );
+  };
+}
+
+const MapPin = makeIcon("📍");
+const Bell = makeIcon("🔔");
+const Shield = makeIcon("🛡️");
+const X = makeIcon("✕");
+const Heart = makeIcon("❤");
+const Mail = makeIcon("✉");
+const Phone = makeIcon("📞");
+const BookOpen = makeIcon("📘");
+const Users = makeIcon("👥");
+const Building = makeIcon("🏢");
+const Clock = makeIcon("🕒");
+const CheckCircle = makeIcon("✅");
+const Filter = makeIcon("⚙");
+const Flag = makeIcon("🚩");
+const Check = makeIcon("✓");
+const GraduationCap = makeIcon("🎓");
+const ChevronRight = makeIcon("›");
+const ChevronLeft = makeIcon("‹");
+const ChevronDown = makeIcon("⌄");
+const ChevronUp = makeIcon("⌃");
+const AlertTriangle = makeIcon("⚠");
+const Info = makeIcon("ℹ");
+const Lock = makeIcon("🔒");
+const HelpCircle = makeIcon("❓");
+const FileText = makeIcon("📄");
+const ArrowRight = makeIcon("→");
+const Target = makeIcon("🎯");
+const Zap = makeIcon("⚡");
+const UserCheck = makeIcon("🙋");
+const Award = makeIcon("🏆");
+const Search = makeIcon("🔎");
+const Home = makeIcon("🏠");
+const MessageSquare = makeIcon("💬");
+const Sparkles = makeIcon("✨");
+const Eye = makeIcon("👁");
+const RefreshCw = makeIcon("↻");
+const Briefcase = makeIcon("💼");
+const Calendar = makeIcon("📅");
+const Layers = makeIcon("🧩");
+const ShieldCheck = makeIcon("🛡");
+const HeartHandshake = makeIcon("🤝");
+const Megaphone = makeIcon("📣");
+const MapIcon = makeIcon("🗺");
+
+/* ═══════════════════════════════════════════════════════════════
+   GLOBAL CSS
+═══════════════════════════════════════════════════════════════ */
+const GLOBAL_CSS = `
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,900;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #EEF2FB;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  #permuta-docente-yucatan-root {
+    min-height: 100vh;
+    background: #EEF2FB;
+  }
+
+  .pdy {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: #1E293B;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .pdy * {
+    box-sizing: border-box;
+  }
+
+  .pdy-serif { font-family: 'Fraunces', Georgia, serif; }
+
+  @keyframes fadeUp   { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+  @keyframes slideR   { from { opacity:0; transform:translateX(32px); } to { opacity:1; transform:translateX(0); } }
+  @keyframes slideL   { from { opacity:0; transform:translateX(-32px); } to { opacity:1; transform:translateX(0); } }
+  @keyframes scaleUp  { from { opacity:0; transform:scale(0.94); } to { opacity:1; transform:scale(1); } }
+  @keyframes float    { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+  @keyframes pulse2   { 0%,100% { opacity:1; } 50% { opacity:.55; } }
+
+  .au  { animation: fadeUp  .55s ease both; }
+  .ai  { animation: fadeIn  .35s ease both; }
+  .asr { animation: slideR  .45s ease both; }
+  .asl { animation: slideL  .45s ease both; }
+  .asc { animation: scaleUp .3s  ease both; }
+  .afl { animation: float   3s ease-in-out infinite; }
+  .d1  { animation-delay:.1s; } .d2  { animation-delay:.2s; }
+  .d3  { animation-delay:.3s; } .d4  { animation-delay:.4s; }
+  .d5  { animation-delay:.5s; } .d6  { animation-delay:.6s; }
+  .d7  { animation-delay:.7s; } .d8  { animation-delay:.8s; }
+
+  .hero-bg {
+    background: linear-gradient(135deg, #07174A 0%, #0F2D6B 35%, #1840A0 70%, #1E50C8 100%);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-bg::before {
+    content:'';
+    position:absolute;
+    top:-30%;
+    right:-15%;
+    width:700px;
+    height:700px;
+    background:radial-gradient(circle, rgba(56,120,255,.28) 0%, transparent 65%);
+    border-radius:50%;
+  }
+  .hero-bg::after {
+    content:'';
+    position:absolute;
+    bottom:-20%;
+    left:5%;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle, rgba(14,165,233,.18) 0%, transparent 65%);
+    border-radius:50%;
+  }
+  .hero-dots {
+    position:absolute;
+    inset:0;
+    background-image: radial-gradient(circle, rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size:32px 32px;
+  }
+
+  .card {
+    background:white;
+    border-radius:20px;
+    box-shadow:0 2px 20px rgba(15,45,107,.07);
+    border:1px solid rgba(226,232,240,.8);
+    transition:all .22s ease;
+  }
+  .card-hover:hover {
+    transform:translateY(-3px);
+    box-shadow:0 16px 40px rgba(15,45,107,.13);
+  }
+  .card-sm {
+    background:white;
+    border-radius:14px;
+    box-shadow:0 1px 12px rgba(15,45,107,.06);
+    border:1px solid #E2E8F0;
+  }
+
+  .match-card {
+    background:white;
+    border-radius:22px;
+    border:1.5px solid #E8EEF8;
+    box-shadow:0 4px 24px rgba(15,45,107,.08);
+    transition:all .25s ease;
+    cursor:default;
+  }
+  .match-card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 20px 48px rgba(15,45,107,.14);
+    border-color:#C7D9F7;
+  }
+  .match-card.mutual {
+    border-color:#A7F3D0;
+    box-shadow:0 4px 24px rgba(16,185,129,.12);
+  }
+  .match-card.mutual:hover {
+    box-shadow:0 20px 48px rgba(16,185,129,.2);
+  }
+
+  .btn-primary {
+    background:linear-gradient(135deg,#1840A0,#2563EB);
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:700;
+    border-radius:12px;
+    transition:all .2s ease;
+    letter-spacing:-.01em;
+  }
+  .btn-primary:hover {
+    background:linear-gradient(135deg,#0F2D6B,#1D4ED8);
+    transform:translateY(-1px);
+    box-shadow:0 8px 24px rgba(37,99,235,.35);
+  }
+  .btn-primary:active { transform:translateY(0); }
+
+  .btn-secondary {
+    background:white;
+    color:#1E40AF;
+    border:2px solid #E2E8F0;
+    cursor:pointer;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:700;
+    border-radius:12px;
+    transition:all .2s ease;
+  }
+  .btn-secondary:hover {
+    border-color:#3B82F6;
+    background:#EFF6FF;
+    transform:translateY(-1px);
+  }
+
+  .btn-ghost {
+    background:transparent;
+    border:none;
+    cursor:pointer;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:600;
+    border-radius:10px;
+    transition:all .15s ease;
+    color:#64748B;
+  }
+  .btn-ghost:hover {
+    background:#F1F5F9;
+    color:#1E293B;
+  }
+
+  .btn-interest {
+    border-radius:12px;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:700;
+    cursor:pointer;
+    transition:all .2s ease;
+    border:2px solid #E2E8F0;
+    background:white;
+    color:#64748B;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .btn-interest:hover {
+    border-color:#3B82F6;
+    color:#2563EB;
+    background:#EFF6FF;
+  }
+  .btn-interest.active {
+    border-color:#10B981 !important;
+    color:#059669 !important;
+    background:#ECFDF5 !important;
+  }
+
+  .btn-match {
+    border-radius:12px;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:700;
+    cursor:pointer;
+    transition:all .2s ease;
+    border:none;
+    background:linear-gradient(135deg,#059669,#10B981);
+    color:white;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .btn-match:hover {
+    background:linear-gradient(135deg,#047857,#059669);
+    transform:translateY(-1px);
+    box-shadow:0 8px 20px rgba(16,185,129,.35);
+  }
+
+  .pdy-input, .pdy-select {
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:16px;
+    color:#1E293B;
+    background:white;
+    border:2px solid #E2E8F0;
+    border-radius:12px;
+    padding:14px 14px;
+    width:100%;
+    outline:none;
+    transition:all .2s ease;
+  }
+  .pdy-input::placeholder { color:#94A3B8; }
+  .pdy-input:focus, .pdy-select:focus {
+    border-color:#3B82F6;
+    box-shadow:0 0 0 3px rgba(59,130,246,.12);
+  }
+  .pdy-select {
+    appearance:none;
+    -webkit-appearance:none;
+    cursor:pointer;
+  }
+  .pdy-label {
+    font-size:13px;
+    font-weight:700;
+    color:#475569;
+    margin-bottom:6px;
+    display:block;
+    letter-spacing:.01em;
+  }
+  .pdy-tip {
+    font-size:12px;
+    color:#94A3B8;
+    margin-top:5px;
+    display:flex;
+    align-items:flex-start;
+    gap:4px;
+    line-height:1.5;
+  }
+
+  .step-dot {
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+    font-size:13px;
+    transition:all .3s ease;
+    border:2px solid;
+  }
+  .step-dot.done { background:#10B981; border-color:#10B981; color:white; }
+  .step-dot.active { background:#1840A0; border-color:#1840A0; color:white; box-shadow:0 0 0 4px rgba(24,64,160,.18); }
+  .step-dot.idle { background:white; border-color:#CBD5E1; color:#94A3B8; }
+  .step-line { height:2px; flex:1; transition:all .4s ease; }
+  .step-line.done { background:#10B981; }
+  .step-line.idle { background:#E2E8F0; }
+
+  .modal-overlay {
+    animation:fadeIn .2s ease;
+    backdrop-filter:blur(5px);
+    -webkit-backdrop-filter:blur(5px);
+  }
+  .modal-box { animation:scaleUp .25s ease; }
+
+  .notif-dot { animation:pulse2 2s ease infinite; }
+  .faq-answer { overflow:hidden; transition:max-height .35s ease, opacity .3s ease; }
+  .toast { animation:slideR .3s ease; }
+  .compat-ring { transition:stroke-dashoffset .6s ease; }
+
+  .pdy button,
+  .pdy input,
+  .pdy select,
+  .pdy textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .pdy input,
+  .pdy textarea,
+  .pdy select {
+    transform: translateZ(0);
+  }
+
+  @media(max-width:768px) {
+    .hide-sm { display:none !important; }
+    .hero-grid { grid-template-columns:1fr !important; }
+    .stats-grid { grid-template-columns:1fr 1fr !important; }
+    .match-grid { grid-template-columns:1fr !important; }
+    .benefits-grid { grid-template-columns:1fr !important; }
+    .steps-grid { grid-template-columns:1fr !important; }
+    .req-grid { grid-template-columns:1fr !important; }
+
+    .pdy-input, .pdy-select {
+      font-size: 16px !important;
+      min-height: 50px;
+    }
+
+    .pdy {
+      overflow-x: hidden;
+    }
+  }
+
+  @media(min-width:769px) {
+    .hide-lg { display:none !important; }
+  }
+`;
+
+/* ═══════════════════════════════════════════════════════════════
+   MOCK DATA
+═══════════════════════════════════════════════════════════════ */
+const MUNICIPIOS = [
+  "Mérida","Valladolid","Tizimín","Izamal","Temozón",
+  "Motul","Progreso","Umán","Tekax","Ticul",
+  "Oxkutzcab","Hunucmá","Maxcanú","Espita","Calkiní"
+];
+const NIVELES = ["Preescolar","Primaria","Secundaria","Telesecundaria","CAM"];
+const FUNCIONES = ["Docente frente a grupo","Director","Director técnico","Subdirector","Inspector"];
+const TURNOS = ["Matutino","Vespertino","Discontinuo"];
+const GRADOS = ["Licenciatura","Especialidad","Maestría","Doctorado"];
+const SOSTENIMIENTO = ["Estatal","Federalizado"];
+const TIPOS_PLAZA = ["Basificado"];
+const RADIOS = ["Solo municipio exacto","Municipios cercanos (< 60 km)","Región del estado","Todo el estado"];
+
+const MOCK_MATCHES = [
+  { id:1, initials:"MR", colorBg:"#DBEAFE", colorText:"#1D4ED8", nivel:"Primaria", funcion:"Docente frente a grupo", turno:"Matutino", municipioActual:"Valladolid", zonaActual:"Zona 18", municipioDeseado:"Mérida", zonaDeseada:"Zona 01–05", sostenimiento:"Federalizado", tipoPlaza:"Basificado", compat:96, tipo:"Ideal", distancia:"165 km", mutual:true, grado:"Maestría", antiguedad:"8 años", badge:"Coincidencia ideal" },
+  { id:2, initials:"JP", colorBg:"#D1FAE5", colorText:"#065F46", nivel:"Primaria", funcion:"Docente frente a grupo", turno:"Matutino", municipioActual:"Izamal", zonaActual:"Zona 11", municipioDeseado:"Mérida", zonaDeseada:"Zona 02", sostenimiento:"Federalizado", tipoPlaza:"Basificado", compat:91, tipo:"Ideal", distancia:"72 km", mutual:false, grado:"Licenciatura", antiguedad:"5 años", badge:"Zona cercana" },
+  { id:3, initials:"AL", colorBg:"#FEF3C7", colorText:"#92400E", nivel:"Preescolar", funcion:"Docente frente a grupo", turno:"Matutino", municipioActual:"Motul", zonaActual:"Zona 07", municipioDeseado:"Mérida", zonaDeseada:"Zona 03", sostenimiento:"Estatal", tipoPlaza:"Basificado", compat:84, tipo:"Cercana", distancia:"44 km", mutual:true, grado:"Licenciatura", antiguedad:"6 años", badge:"Distancia corta" },
+  { id:4, initials:"CR", colorBg:"#EDE9FE", colorText:"#5B21B6", nivel:"Secundaria", funcion:"Docente frente a grupo", turno:"Matutino", municipioActual:"Tizimín", zonaActual:"Zona 22", municipioDeseado:"Mérida", zonaDeseada:"Zona 04", sostenimiento:"Federalizado", tipoPlaza:"Basificado", compat:88, tipo:"Ideal", distancia:"200 km", mutual:false, grado:"Maestría", antiguedad:"10 años", badge:"Alta compatibilidad" },
+  { id:5, initials:"NS", colorBg:"#FCE7F3", colorText:"#9D174D", nivel:"Telesecundaria", funcion:"Docente frente a grupo", turno:"Matutino", municipioActual:"Temozón", zonaActual:"Zona 14", municipioDeseado:"Valladolid", zonaDeseada:"Zona 18", sostenimiento:"Federalizado", tipoPlaza:"Basificado", compat:79, tipo:"Compatible", distancia:"55 km", mutual:false, grado:"Licenciatura", antiguedad:"4 años", badge:"Compatible" },
+  { id:6, initials:"EG", colorBg:"#CFFAFE", colorText:"#155E75", nivel:"Primaria", funcion:"Director", turno:"Matutino", municipioActual:"Progreso", zonaActual:"Zona 05", municipioDeseado:"Mérida", zonaDeseada:"Zona 01", sostenimiento:"Estatal", tipoPlaza:"Basificado", compat:82, tipo:"Cercana", distancia:"33 km", mutual:true, grado:"Maestría", antiguedad:"14 años", badge:"Muy cercano" },
+  { id:7, initials:"LT", colorBg:"#DCFCE7", colorText:"#14532D", nivel:"Primaria", funcion:"Docente frente a grupo", turno:"Vespertino", municipioActual:"Umán", zonaActual:"Zona 09", municipioDeseado:"Mérida", zonaDeseada:"Zona 02", sostenimiento:"Federalizado", tipoPlaza:"Basificado", compat:93, tipo:"Ideal", distancia:"23 km", mutual:false, grado:"Maestría", antiguedad:"7 años", badge:"Muy compatible" },
+  { id:8, initials:"RV", colorBg:"#FFF7ED", colorText:"#9A3412", nivel:"CAM", funcion:"Docente frente a grupo", turno:"Matutino", municipioActual:"Tekax", zonaActual:"Zona 25", municipioDeseado:"Mérida", zonaDeseada:"Zona 01", sostenimiento:"Federalizado", tipoPlaza:"Basificado", compat:75, tipo:"Compatible", distancia:"155 km", mutual:false, grado:"Licenciatura", antiguedad:"3 años", badge:"Compatible" }
+];
+
+const NOTIFICATIONS = [
+  { id:1, text:"Nueva coincidencia en Zona 18 — Primaria Matutino", time:"hace 5 min", unread:true },
+  { id:2, text:"Un docente de Izamal marcó interés en tu perfil", time:"hace 2 hrs", unread:true },
+  { id:3, text:"Tu perfil tiene 3 nuevas vistas esta semana", time:"hace 1 día", unread:false },
+];
+
+const FAQ_ITEMS = [
+  { q:"¿Qué es una permuta docente?", a:"Es el proceso formal mediante el cual dos docentes con base o basificados, en servicio activo, intercambian sus plazas con la autorización de la autoridad educativa. Permite acercarse al lugar de residencia o mejorar condiciones laborales sin perder derechos adquiridos." },
+  { q:"¿Esta plataforma realiza la permuta oficialmente?", a:"No. Permuta Docente Yucatán es una herramienta de búsqueda y orientación. Te ayuda a encontrar docentes con perfiles compatibles. El trámite oficial debe gestionarse ante las autoridades educativas del estado con la documentación requerida." },
+  { q:"¿Cuándo puedo ver los datos de contacto de otro docente?", a:"Solo cuando existe interés mutuo: tú y el otro docente deben haber indicado interés en el perfil del otro. Una vez confirmado el match, podrás ver nombre, WhatsApp y correo después de aceptar el aviso de seguridad." },
+  { q:"¿Qué verifica el proceso oficial de permuta?", a:"La autoridad revisa que ambos docentes tengan base o estén basificados, se encuentren en servicio activo, cuenten con al menos 2 años ininterrumpidos en su plaza actual, compartan nivel, tipo de servicio y sostenimiento, no tengan notas desfavorables y no estén próximos a jubilarse." },
+  { q:"¿Qué hago si encuentro un perfil sospechoso?", a:"Usa el botón 'Reportar' en la tarjeta del perfil. Puedes indicar el motivo y el equipo lo revisará a la brevedad. Nunca compartas documentos ni realices pagos a través de esta plataforma." },
+  { q:"¿Qué pasa si no encuentro una coincidencia exacta?", a:"La plataforma muestra coincidencias 'cercanas' y 'compatibles' basadas en tu perfil. También puedes activar la opción de recomendaciones en radio extendido para ampliar posibilidades." },
+  { q:"¿Mis datos personales están protegidos?", a:"Sí. Tu nombre, teléfono, correo y centro de trabajo exacto no son visibles para nadie hasta que exista un match mutuo confirmado y aceptes el aviso de seguridad." },
+];
+
+const REQUISITOS = [
+  { icon:"✅", titulo:"Personal con base o basificado", desc:"Participan únicamente docentes con base o basificados." },
+  { icon:"✅", titulo:"Servicio activo", desc:"Debes estar actualmente en servicio. No pueden participar docentes en licencia o con comisión sin goce de sueldo." },
+  { icon:"📅", titulo:"2 años mínimos", desc:"Al menos 2 años ininterrumpidos en tu categoría y centro de trabajo actual al momento de iniciar el trámite." },
+  { icon:"📋", titulo:"Sin notas desfavorables", desc:"No debes contar con nota desfavorable en tu expediente ni estar sujeto a procedimiento administrativo o judicial activo." },
+  { icon:"🏫", titulo:"Coincidencia de perfil", desc:"Debe existir coincidencia en nivel educativo, tipo de servicio, categoría o modalidad y sostenimiento entre ambas partes." },
+  { icon:"🕐", titulo:"Horas y asignatura (si aplica)", desc:"Si eres de horas-semana-mes, debe coincidir la asignatura, tecnología o taller, y el número de horas asignadas." },
+  { icon:"🚫", titulo:"No próximos a jubilarse", desc:"Si te faltan 5 años o menos para cumplir requisitos de jubilación, no puedes participar en el proceso de permuta." },
+];
+
+const DOCS_ORIENTATIVOS = [
+  "Solicitud firmada por ambas partes",
+  "Último talón de pago reciente",
+  "FUP actualizado, si corresponde",
+  "Constancia u oficio de adscripción vigente",
+  "Constancia de servicios emitida por la autoridad",
+  "Constancia de liberación, si el proceso lo requiere",
+];
+
+/* ═══════════════════════════════════════════════════════════════
+   SMALL COMPONENTS
+═══════════════════════════════════════════════════════════════ */
+const Badge = ({ children, variant = "blue" }) => {
+  const v = {
+    blue:    { bg:"#EFF6FF", color:"#1D4ED8", border:"#BFDBFE" },
+    green:   { bg:"#F0FDF4", color:"#15803D", border:"#BBF7D0" },
+    amber:   { bg:"#FFFBEB", color:"#B45309", border:"#FDE68A" },
+    red:     { bg:"#FEF2F2", color:"#B91C1C", border:"#FECACA" },
+    purple:  { bg:"#F5F3FF", color:"#6D28D9", border:"#DDD6FE" },
+    gray:    { bg:"#F8FAFC", color:"#475569", border:"#E2E8F0" },
+    teal:    { bg:"#F0FDFA", color:"#0F766E", border:"#99F6E4" },
+  };
+  const s = v[variant] || v.blue;
+  return (
+    <span style={{
+      display:"inline-flex", alignItems:"center", gap:4,
+      background:s.bg, color:s.color, border:`1.5px solid ${s.border}`,
+      borderRadius:20, padding:"3px 10px", fontSize:12, fontWeight:700, whiteSpace:"nowrap"
+    }}>
+      {children}
+    </span>
+  );
+};
+
+const CompatBadge = ({ tipo }) => {
+  const map = { Ideal:"green", Cercana:"blue", Compatible:"amber" };
+  return <Badge variant={map[tipo] || "gray"}>{tipo}</Badge>;
+};
+
+const CompatRing = ({ pct }) => {
+  const r = 22, circ = 2 * Math.PI * r;
+  const offset = circ - (pct / 100) * circ;
+  const color = pct >= 90 ? "#10B981" : pct >= 80 ? "#3B82F6" : "#F59E0B";
+  return (
+    <div style={{ position:"relative", width:58, height:58, flexShrink:0 }}>
+      <svg width={58} height={58} style={{ transform:"rotate(-90deg)" }}>
+        <circle cx={29} cy={29} r={r} fill="none" stroke="#F1F5F9" strokeWidth={4}/>
+        <circle
+          cx={29}
+          cy={29}
+          r={r}
+          fill="none"
+          stroke={color}
+          strokeWidth={4}
+          strokeDasharray={circ}
+          strokeDashoffset={offset}
+          strokeLinecap="round"
+          className="compat-ring"
+        />
+      </svg>
+      <div style={{
+        position:"absolute", inset:0, display:"flex", flexDirection:"column",
+        alignItems:"center", justifyContent:"center"
+      }}>
+        <span style={{ fontSize:13, fontWeight:800, color:"#1E293B", lineHeight:1 }}>{pct}%</span>
+      </div>
+    </div>
+  );
+};
+
+const SelectWrapper = ({ children }) => (
+  <div style={{ position:"relative" }}>
+    {children}
+    <ChevronDown size={14} style={{
+      position:"absolute", right:12, top:"50%",
+      transform:"translateY(-50%)", color:"#94A3B8", pointerEvents:"none"
+    }}/>
+  </div>
+);
+
+const FormField = ({ label, tip, children }) => (
+  <div style={{ marginBottom:18 }}>
+    <label className="pdy-label">{label}</label>
+    {children}
+    {tip && <p className="pdy-tip"><Info size={11} style={{ marginTop:1 }}/>{tip}</p>}
+  </div>
+);
+
+const Divider = () => (
+  <div style={{
+    height:1,
+    background:"linear-gradient(90deg,transparent,#E2E8F0 20%,#E2E8F0 80%,transparent)",
+    margin:"20px 0"
+  }}/>
+);
+
+const SectionHeader = ({ eyebrow, title, subtitle, center }) => (
+  <div style={{ textAlign:center ? "center" : "left", marginBottom:40 }}>
+    {eyebrow && (
+      <div style={{
+        display:"inline-flex", alignItems:"center", gap:6, background:"#EFF6FF",
+        color:"#2563EB", borderRadius:20, padding:"5px 14px", fontSize:12,
+        fontWeight:700, letterSpacing:".04em", textTransform:"uppercase", marginBottom:12
+      }}>
+        <Sparkles size={11}/>{eyebrow}
+      </div>
+    )}
+    <h2 className="pdy-serif au" style={{
+      fontSize:"clamp(1.6rem,3vw,2.2rem)", fontWeight:900,
+      color:"#0F1F4B", lineHeight:1.2, marginBottom:12
+    }}>{title}</h2>
+    {subtitle && (
+      <p className="au d2" style={{
+        fontSize:16, color:"#64748B", lineHeight:1.7,
+        maxWidth:center ? 560 : "100%", margin:center ? "0 auto" : 0
+      }}>
+        {subtitle}
+      </p>
+    )}
+  </div>
+);
+
+/* ═══════════════════════════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════════════════════════ */
+const Toast = ({ toasts }) => (
+  <div style={{
+    position:"fixed", bottom:24, right:24, zIndex:9999,
+    display:"flex", flexDirection:"column", gap:10
+  }}>
+    {toasts.map(t => (
+      <div
+        key={t.id}
+        className="toast card-sm"
+        style={{
+          padding:"14px 18px", minWidth:280, maxWidth:340,
+          display:"flex", alignItems:"center", gap:12,
+          boxShadow:"0 8px 24px rgba(0,0,0,.12)"
+        }}
+      >
+        <div style={{
+          width:8, height:8, borderRadius:"50%",
+          background:t.type==="success" ? "#10B981" : t.type==="error" ? "#EF4444" : "#3B82F6"
+        }}/>
+        <span style={{ fontSize:13, fontWeight:600, color:"#1E293B", flex:1 }}>{t.msg}</span>
+      </div>
+    ))}
+  </div>
+);
+
+/* ═══════════════════════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════════════════════ */
+const Nav = ({ view, setView, unread }) => {
+  const [showNotifs, setShowNotifs] = useState(false);
+  const items = [
+    { id:"landing", label:"Inicio", icon:<Home size={14}/> },
+    { id:"matches", label:"Coincidencias", icon:<Layers size={14}/>, badge:"3 nuevas" },
+    { id:"guidelines", label:"Lineamientos", icon:<FileText size={14}/> },
+    { id:"faq", label:"Ayuda", icon:<HelpCircle size={14}/> },
+  ];
+
+  return (
+    <nav style={{
+      position:"sticky", top:0, zIndex:200,
+      background:"rgba(255,255,255,.96)", backdropFilter:"blur(14px)",
+      borderBottom:"1px solid #E8EEF8", boxShadow:"0 2px 24px rgba(15,45,107,.06)"
+    }}>
+      <div style={{
+        maxWidth:1180, margin:"0 auto", padding:"0 24px",
+        display:"flex", alignItems:"center", height:62, gap:8
+      }}>
+        <button
+          onClick={() => setView("landing")}
+          className="btn-ghost"
+          style={{ display:"flex", alignItems:"center", gap:10, padding:"6px 10px", marginRight:8 }}
+        >
+          <div style={{
+            width:34, height:34, borderRadius:9,
+            background:"linear-gradient(135deg,#0F2D6B,#2563EB)",
+            display:"flex", alignItems:"center", justifyContent:"center",
+            color:"white", fontSize:11, fontWeight:900, letterSpacing:"-.02em"
+          }}>PDY</div>
+          <div className="hide-sm">
+            <div style={{ fontWeight:800, fontSize:14, color:"#0F2D6B", lineHeight:1.1 }}>Permuta Docente</div>
+            <div style={{ fontSize:10, color:"#94A3B8", fontWeight:700, letterSpacing:".06em", textTransform:"uppercase" }}>Yucatán · Demo</div>
+          </div>
+        </button>
+
+        <div className="hide-sm" style={{ display:"flex", gap:2, flex:1 }}>
+          {items.map(it => (
+            <button
+              key={it.id}
+              onClick={() => setView(it.id)}
+              style={{
+                padding:"8px 14px", borderRadius:9, border:"none", cursor:"pointer",
+                background:view===it.id ? "#EFF6FF" : "transparent",
+                color:view===it.id ? "#1D4ED8" : "#64748B",
+                fontFamily:"'Plus Jakarta Sans',sans-serif",
+                fontWeight:view===it.id ? 700 : 500,
+                fontSize:13, display:"flex", alignItems:"center", gap:6, transition:"all .15s ease"
+              }}
+            >
+              {it.icon}{it.label}
+              {it.badge && (
+                <span style={{
+                  background:"#DCFCE7", color:"#15803D", borderRadius:10,
+                  padding:"1px 7px", fontSize:10, fontWeight:800
+                }}>
+                  {it.badge}
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+
+        <div style={{ marginLeft:"auto", display:"flex", alignItems:"center", gap:10 }}>
+          <div style={{ position:"relative" }}>
+            <button
+              onClick={() => setShowNotifs(p => !p)}
+              style={{
+                width:38, height:38, borderRadius:9, border:"1.5px solid #E2E8F0",
+                background:"white", display:"flex", alignItems:"center", justifyContent:"center",
+                cursor:"pointer", color:"#64748B", transition:"all .15s ease"
+              }}
+            >
+              <Bell size={16}/>
+              {unread > 0 && (
+                <span className="notif-dot" style={{
+                  position:"absolute", top:-3, right:-3,
+                  width:17, height:17, borderRadius:"50%", background:"#EF4444",
+                  color:"white", fontSize:9, fontWeight:800, display:"flex",
+                  alignItems:"center", justifyContent:"center", border:"2px solid white"
+                }}>
+                  {unread}
+                </span>
+              )}
+            </button>
+
+            {showNotifs && (
+              <div className="asc card" style={{
+                position:"absolute", top:46, right:0, width:310, padding:0,
+                overflow:"hidden", zIndex:300
+              }}>
+                <div style={{
+                  padding:"14px 18px", borderBottom:"1px solid #F1F5F9",
+                  display:"flex", justifyContent:"space-between", alignItems:"center"
+                }}>
+                  <span style={{ fontWeight:800, fontSize:13, color:"#0F2D6B" }}>Notificaciones</span>
+                  <button onClick={() => setShowNotifs(false)} className="btn-ghost" style={{ padding:4, borderRadius:6 }}>
+                    <X size={14}/>
+                  </button>
+                </div>
+
+                {NOTIFICATIONS.map(n => (
+                  <div key={n.id} style={{
+                    padding:"12px 18px", borderBottom:"1px solid #F8FAFC",
+                    background:n.unread ? "#F0F9FF" : "white",
+                    display:"flex", gap:10, alignItems:"flex-start"
+                  }}>
+                    <div style={{
+                      width:7, height:7, borderRadius:"50%", marginTop:5,
+                      background:n.unread ? "#2563EB" : "#E2E8F0"
+                    }}/>
+                    <div>
+                      <div style={{
+                        fontSize:12, color:"#1E293B",
+                        fontWeight:n.unread ? 600 : 400, lineHeight:1.45
+                      }}>
+                        {n.text}
+                      </div>
+                      <div style={{ fontSize:11, color:"#94A3B8", marginTop:3 }}>{n.time}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <button
+            className="btn-primary"
+            onClick={() => setView("onboarding")}
+            style={{ padding:"9px 18px", fontSize:13, display:"flex", alignItems:"center", gap:5 }}
+          >
+            <span className="hide-sm">Registrar perfil</span>
+            <span className="hide-lg">Registrar</span>
+            <ChevronRight size={13}/>
+          </button>
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   LANDING
+═══════════════════════════════════════════════════════════════ */
+const LandingPage = ({ setView }) => {
+  const stats = [
+    { val:"1,847", label:"Docentes registrados", icon:<Users size={18}/>, color:"#2563EB" },
+    { val:"943", label:"Coincidencias detectadas", icon:<Target size={18}/>, color:"#059669" },
+    { val:"312", label:"Permutas facilitadas", icon:<HeartHandshake size={18}/>, color:"#7C3AED" },
+    { val:"14", label:"Municipios activos", icon:<MapPin size={18}/>, color:"#D97706" },
+  ];
+
+  const howItWorks = [
+    { n:"01", icon:<GraduationCap size={22}/>, title:"Crea tu perfil", desc:"Completa tu información laboral en 4 pasos simples. Sin documentos, sin complicaciones.", color:"#EFF6FF", iconColor:"#2563EB" },
+    { n:"02", icon:<Search size={22}/>, title:"Ve coincidencias", desc:"Encontramos docentes compatibles según tu nivel, función, turno y municipio deseado.", color:"#F0FDF4", iconColor:"#059669" },
+    { n:"03", icon:<Lock size={22}/>, title:"Conecta de forma privada", desc:"Solo cuando hay interés mutuo se comparte el contacto. Tus datos están protegidos siempre.", color:"#FFF7ED", iconColor:"#D97706" },
+  ];
+
+  const beneficiosDocentes = [
+    "Encuentra coincidencias más rápido que en grupos de WhatsApp",
+    "Tus datos personales se muestran solo con interés mutuo",
+    "Filtros claros por nivel, turno y municipio",
+    "Orientación sobre el proceso oficial sin trámite adelantado",
+  ];
+
+  const beneficiosSindicato = [
+    "Proceso más ordenado y transparente para los docentes",
+    "Menos caos y solicitudes informales por redes sociales",
+    "Mayor orientación al docente sobre requisitos reales",
+    "Herramienta complementaria al proceso oficial existente",
+  ];
+
+  const trust = [
+    { icon:<ShieldCheck size={16}/>, text:"Datos protegidos hasta el match" },
+    { icon:<Lock size={16}/>, text:"Sin contraseñas de terceros" },
+    { icon:<FileText size={16}/>, text:"Basado en convocatoria pública" },
+    { icon:<Megaphone size={16}/>, text:"Orientación clara, sin promesas" },
+  ];
+
+  return (
+    <div>
+      <section className="hero-bg" style={{ padding:"80px 24px 100px" }}>
+        <div className="hero-dots"/>
+        <div style={{ maxWidth:1100, margin:"0 auto", position:"relative", zIndex:1 }}>
+          <div className="hero-grid" style={{ display:"grid", gridTemplateColumns:"1fr 420px", gap:60, alignItems:"center" }}>
+            <div>
+              <div className="au" style={{
+                display:"inline-flex", alignItems:"center", gap:7,
+                background:"rgba(255,255,255,.12)", border:"1px solid rgba(255,255,255,.2)",
+                borderRadius:30, padding:"6px 16px", marginBottom:24
+              }}>
+                <Sparkles size={12} style={{ color:"#93C5FD" }}/>
+                <span style={{
+                  fontSize:12, color:"#BFDBFE", fontWeight:700,
+                  letterSpacing:".04em", textTransform:"uppercase"
+                }}>
+                  Secciones 33 y 57 · SNTE · Demo Piloto
+                </span>
+              </div>
+
+              <h1 className="pdy-serif au d1" style={{
+                fontSize:"clamp(2rem,4vw,3rem)", fontWeight:900, color:"white",
+                lineHeight:1.15, marginBottom:20, textShadow:"0 2px 20px rgba(0,0,0,.2)"
+              }}>
+                Encuentra tu permuta<br/>
+                <span style={{ color:"#93C5FD" }}>docente en Yucatán</span>
+              </h1>
+
+              <p className="au d2" style={{
+                fontSize:17, color:"rgba(255,255,255,.8)", lineHeight:1.7,
+                marginBottom:32, maxWidth:500
+              }}>
+                Mucho más ordenado y privado que buscar en publicaciones abiertas.
+                Tus datos personales solo se muestran cuando existe interés mutuo.
+              </p>
+
+              <div className="au d3" style={{ display:"flex", flexWrap:"wrap", gap:10, marginBottom:36 }}>
+                {["✓ Sin trámite adelantado","✓ Privacidad garantizada","✓ Totalmente gratuito","✓ Solo personal con base o basificado"].map(p => (
+                  <span
+                    key={p}
+                    style={{
+                      background:"rgba(255,255,255,.12)", border:"1px solid rgba(255,255,255,.2)",
+                      borderRadius:20, padding:"5px 14px", fontSize:12, color:"#E0F2FE", fontWeight:600
+                    }}
+                  >
+                    {p}
+                  </span>
+                ))}
+              </div>
+
+              <div className="au d4" style={{ display:"flex", flexWrap:"wrap", gap:12 }}>
+                <button
+                  className="btn-primary"
+                  onClick={() => setView("onboarding")}
+                  style={{
+                    padding:"14px 28px", fontSize:15, borderRadius:14, display:"flex",
+                    alignItems:"center", gap:8, background:"linear-gradient(135deg,#FFFFFF,#EFF6FF)",
+                    color:"#1E40AF", boxShadow:"0 8px 32px rgba(0,0,0,.2)"
+                  }}
+                >
+                  Registrar mi perfil
+                  <ArrowRight size={16}/>
+                </button>
+
+                <button
+                  className="btn-secondary"
+                  onClick={() => setView("matches")}
+                  style={{
+                    padding:"14px 24px", fontSize:15, borderRadius:14,
+                    background:"rgba(255,255,255,.1)", color:"white",
+                    border:"2px solid rgba(255,255,255,.25)"
+                  }}
+                >
+                  Ver coincidencias demo
+                </button>
+              </div>
+            </div>
+
+            <div className="hide-sm afl" style={{ position:"relative" }}>
+              <div className="card asr d3" style={{ padding:22, borderRadius:22 }}>
+                <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", marginBottom:14 }}>
+                  <div style={{ display:"flex", gap:10, alignItems:"center" }}>
+                    <div style={{
+                      width:44, height:44, borderRadius:12, background:"#DBEAFE",
+                      display:"flex", alignItems:"center", justifyContent:"center",
+                      fontSize:16, fontWeight:800, color:"#1D4ED8"
+                    }}>MR</div>
+                    <div>
+                      <div style={{ fontSize:13, fontWeight:700, color:"#1E293B" }}>Docente · Primaria</div>
+                      <div style={{ fontSize:12, color:"#64748B" }}>Zona 18 · Matutino</div>
+                    </div>
+                  </div>
+                  <CompatRing pct={96}/>
+                </div>
+
+                <div style={{ display:"flex", gap:6, marginBottom:12, flexWrap:"wrap" }}>
+                  <Badge variant="green">Coincidencia ideal</Badge>
+                  <Badge variant="blue">Federalizado</Badge>
+                </div>
+
+                <div style={{ background:"#F8FAFC", borderRadius:12, padding:"10px 14px", marginBottom:14 }}>
+                  <div style={{ display:"flex", justifyContent:"space-between", fontSize:12 }}>
+                    <span style={{ color:"#94A3B8", fontWeight:600 }}>Desde</span>
+                    <span style={{ color:"#94A3B8", fontWeight:600 }}>Hacia</span>
+                  </div>
+                  <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginTop:4 }}>
+                    <span style={{ fontWeight:700, color:"#1E293B", fontSize:14 }}>Valladolid</span>
+                    <ArrowRight size={14} style={{ color:"#94A3B8" }}/>
+                    <span style={{ fontWeight:700, color:"#2563EB", fontSize:14 }}>Mérida</span>
+                  </div>
+                </div>
+
+                <div style={{ display:"flex", gap:8 }}>
+                  <button className="btn-match" style={{ flex:1, padding:"10px", fontSize:13, justifyContent:"center" }}>
+                    <Heart size={14}/> Me interesa
+                  </button>
+                  <button className="btn-ghost" style={{ padding:"10px 14px", border:"1.5px solid #E2E8F0", borderRadius:12 }}>
+                    Omitir
+                  </button>
+                </div>
+
+                <div style={{
+                  marginTop:12, background:"#ECFDF5", borderRadius:10, padding:"8px 12px",
+                  display:"flex", alignItems:"center", gap:8, border:"1px solid #A7F3D0"
+                }}>
+                  <CheckCircle size={14} style={{ color:"#059669" }}/>
+                  <span style={{ fontSize:12, fontWeight:700, color:"#065F46" }}>¡Interés mutuo! Puedes ver el contacto</span>
+                </div>
+              </div>
+
+              <div style={{
+                position:"absolute", top:-18, right:-16, background:"white", borderRadius:12,
+                padding:"8px 14px", boxShadow:"0 8px 24px rgba(15,45,107,.14)",
+                border:"1px solid #E2E8F0", fontSize:12, fontWeight:700,
+                color:"#059669", display:"flex", alignItems:"center", gap:6
+              }}>
+                <Zap size={12}/> 3 coincidencias nuevas
+              </div>
+
+              <div style={{
+                position:"absolute", bottom:-16, left:-12, background:"white", borderRadius:12,
+                padding:"8px 14px", boxShadow:"0 8px 24px rgba(15,45,107,.14)",
+                border:"1px solid #E2E8F0", fontSize:12, fontWeight:700,
+                color:"#1D4ED8", display:"flex", alignItems:"center", gap:6
+              }}>
+                <MapPin size={12}/> 165 km estimados
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div style={{ maxWidth:1100, margin:"-36px auto 0", padding:"0 24px", position:"relative", zIndex:2 }}>
+        <div className="card au" style={{ padding:"24px 32px" }}>
+          <div className="stats-grid" style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:8, textAlign:"center" }}>
+            {stats.map((s,i) => (
+              <div key={i} className={`au d${i+2}`} style={{ padding:"12px 8px", borderRight:i<3 ? "1px solid #F1F5F9" : "none" }}>
+                <div style={{ display:"flex", justifyContent:"center", marginBottom:8 }}>
+                  <div style={{
+                    width:36, height:36, borderRadius:10, background:"#F8FAFC",
+                    display:"flex", alignItems:"center", justifyContent:"center", color:s.color
+                  }}>
+                    {s.icon}
+                  </div>
+                </div>
+                <div className="pdy-serif" style={{ fontSize:28, fontWeight:900, color:"#0F1F4B", lineHeight:1 }}>{s.val}</div>
+                <div style={{ fontSize:12, color:"#94A3B8", marginTop:4, fontWeight:600 }}>{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <section style={{ maxWidth:1100, margin:"72px auto 0", padding:"0 24px" }}>
+        <SectionHeader eyebrow="¿Cómo funciona?" title="Simple, rápido y privado" subtitle="Tres pasos para encontrar tu coincidencia de permuta sin complicaciones." center/>
+        <div className="steps-grid" style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:20 }}>
+          {howItWorks.map((s,i) => (
+            <div key={i} className={`card card-hover au d${i+2}`} style={{ padding:"28px 24px", textAlign:"center" }}>
+              <div style={{
+                width:52, height:52, borderRadius:16, background:s.color,
+                display:"flex", alignItems:"center", justifyContent:"center",
+                margin:"0 auto 16px", color:s.iconColor
+              }}>
+                {s.icon}
+              </div>
+              <div style={{ fontSize:11, fontWeight:800, color:"#94A3B8", letterSpacing:".08em", textTransform:"uppercase", marginBottom:8 }}>
+                Paso {s.n}
+              </div>
+              <h3 style={{ fontSize:17, fontWeight:800, color:"#0F1F4B", marginBottom:10 }}>{s.title}</h3>
+              <p style={{ fontSize:14, color:"#64748B", lineHeight:1.6 }}>{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section style={{ maxWidth:1100, margin:"72px auto 0", padding:"0 24px" }}>
+        <SectionHeader eyebrow="Beneficios" title="Diseñado para docentes y sindicato" subtitle="Una herramienta que beneficia a ambas partes del proceso." center/>
+        <div className="benefits-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:20 }}>
+          <div className="card au d2" style={{ padding:"28px 28px 24px", overflow:"hidden", position:"relative" }}>
+            <div style={{ position:"absolute", top:0, left:0, right:0, height:4, background:"linear-gradient(90deg,#2563EB,#0EA5E9)" }}/>
+            <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:20 }}>
+              <div style={{ width:40, height:40, borderRadius:11, background:"#EFF6FF", display:"flex", alignItems:"center", justifyContent:"center" }}>
+                <GraduationCap size={18} style={{ color:"#2563EB" }}/>
+              </div>
+              <div>
+                <div style={{ fontSize:15, fontWeight:800, color:"#0F1F4B" }}>Para docentes</div>
+                <div style={{ fontSize:12, color:"#94A3B8" }}>Beneficios directos</div>
+              </div>
+            </div>
+            <ul style={{ listStyle:"none", display:"flex", flexDirection:"column", gap:12, padding:0, margin:0 }}>
+              {beneficiosDocentes.map((b,i) => (
+                <li key={i} style={{ display:"flex", gap:10, alignItems:"flex-start" }}>
+                  <CheckCircle size={14} style={{ color:"#2563EB", marginTop:2 }}/>
+                  <span style={{ fontSize:14, color:"#475569", lineHeight:1.5 }}>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="card au d3" style={{ padding:"28px 28px 24px", overflow:"hidden", position:"relative" }}>
+            <div style={{ position:"absolute", top:0, left:0, right:0, height:4, background:"linear-gradient(90deg,#059669,#10B981)" }}/>
+            <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:20 }}>
+              <div style={{ width:40, height:40, borderRadius:11, background:"#F0FDF4", display:"flex", alignItems:"center", justifyContent:"center" }}>
+                <Award size={18} style={{ color:"#059669" }}/>
+              </div>
+              <div>
+                <div style={{ fontSize:15, fontWeight:800, color:"#0F1F4B" }}>Para el sindicato</div>
+                <div style={{ fontSize:12, color:"#94A3B8" }}>Ventajas institucionales</div>
+              </div>
+            </div>
+            <ul style={{ listStyle:"none", display:"flex", flexDirection:"column", gap:12, padding:0, margin:0 }}>
+              {beneficiosSindicato.map((b,i) => (
+                <li key={i} style={{ display:"flex", gap:10, alignItems:"flex-start" }}>
+                  <CheckCircle size={14} style={{ color:"#059669", marginTop:2 }}/>
+                  <span style={{ fontSize:14, color:"#475569", lineHeight:1.5 }}>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section style={{ maxWidth:1100, margin:"60px auto 0", padding:"0 24px" }}>
+        <div style={{
+          background:"linear-gradient(135deg,#0F2D6B,#1840A0)", borderRadius:22,
+          padding:"28px 36px", display:"flex", flexWrap:"wrap", gap:16,
+          justifyContent:"center", alignItems:"center"
+        }}>
+          <div style={{ color:"white", fontWeight:800, fontSize:15, marginRight:8 }}>🛡️ Plataforma segura:</div>
+          {trust.map((t,i) => (
+            <div key={i} style={{
+              display:"flex", alignItems:"center", gap:7,
+              background:"rgba(255,255,255,.12)", border:"1px solid rgba(255,255,255,.18)",
+              borderRadius:20, padding:"6px 14px"
+            }}>
+              <span style={{ color:"#93C5FD" }}>{t.icon}</span>
+              <span style={{ fontSize:13, color:"rgba(255,255,255,.9)", fontWeight:600 }}>{t.text}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section style={{ maxWidth:700, margin:"72px auto 0", padding:"0 24px", textAlign:"center" }}>
+        <div className="card au" style={{ padding:"52px 40px" }}>
+          <div style={{
+            width:60, height:60, borderRadius:18,
+            background:"linear-gradient(135deg,#0F2D6B,#2563EB)",
+            display:"flex", alignItems:"center", justifyContent:"center",
+            margin:"0 auto 20px", color:"white", fontSize:22
+          }}>🔍</div>
+          <h2 className="pdy-serif" style={{ fontSize:"clamp(1.5rem,3vw,2rem)", fontWeight:900, color:"#0F1F4B", marginBottom:12 }}>
+            ¿Buscas una permuta en Yucatán?
+          </h2>
+          <p style={{ color:"#64748B", fontSize:15, lineHeight:1.7, marginBottom:28 }}>
+            Crea tu perfil gratuito en menos de 2 minutos y encuentra docentes compatibles
+            de forma ordenada, privada y clara.
+          </p>
+          <div style={{ display:"flex", gap:12, justifyContent:"center", flexWrap:"wrap" }}>
+            <button className="btn-primary" onClick={() => setView("onboarding")} style={{ padding:"14px 28px", fontSize:15, borderRadius:14, display:"flex", alignItems:"center", gap:8 }}>
+              Comenzar ahora <ArrowRight size={16}/>
+            </button>
+            <button className="btn-secondary" onClick={() => setView("faq")} style={{ padding:"14px 22px", fontSize:15, borderRadius:14 }}>
+              Ver preguntas frecuentes
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer style={{ textAlign:"center", padding:"40px 24px 60px", color:"#94A3B8", fontSize:12, lineHeight:1.7 }}>
+        <p style={{ fontWeight:700, marginBottom:4, color:"#64748B" }}>Permuta Docente Yucatán — Demo Piloto</p>
+        <p>Esta plataforma es una herramienta de búsqueda y orientación. No realiza trámites oficiales ni garantiza la autorización de permutas.</p>
+        <p style={{ marginTop:4 }}>Basada en la convocatoria pública de referencia del estado de Yucatán · Secciones 33 y 57 SNTE</p>
+      </footer>
+    </div>
+  );
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   ONBOARDING
+═══════════════════════════════════════════════════════════════ */
+const OnboardingFlow = ({ setView, addToast }) => {
+  const [step, setStep] = useState(1);
+  const [dir, setDir] = useState("right");
+  const [form, setForm] = useState({
+    nombre:"", whatsapp:"", correo:"", grado:"",
+    alertas:true, formacion:false,
+    nivel:"", funcion:"", turno:"", municipioActual:"",
+    sostenimiento:"", tipoPlaza:"Basificado",
+    municipioDeseado:"", radio:"Municipios cercanos (< 60 km)"
+  });
+
+  const upd = (k,v) => setForm(p => ({ ...p, [k]:v }));
+  const goNext = () => { setDir("right"); setStep(s => Math.min(s+1,4)); };
+  const goPrev = () => { setDir("left"); setStep(s => Math.max(s-1,1)); };
+  const stepLabels = ["Datos de contacto","Perfil laboral","Lo que busco","Resumen"];
+  const animClass = dir==="right" ? "asr" : "asl";
+
+  const canNext1 = form.nombre && form.whatsapp && form.grado;
+  const canNext2 = form.nivel && form.funcion && form.turno && form.municipioActual;
+  const canNext3 = form.municipioDeseado;
+
+  return (
+    <div style={{
+      minHeight:"calc(100vh - 62px)", background:"#EEF2FB",
+      display:"flex", flexDirection:"column", alignItems:"center", padding:"32px 16px"
+    }}>
+      <div style={{ width:"100%", maxWidth:580 }}>
+        <div className="au" style={{ textAlign:"center", marginBottom:32 }}>
+          <div className="pdy-serif" style={{ fontSize:"1.6rem", fontWeight:900, color:"#0F1F4B", marginBottom:4 }}>
+            Crea tu perfil
+          </div>
+          <p style={{ fontSize:14, color:"#64748B" }}>Completa los datos para ver coincidencias compatibles</p>
+        </div>
+
+        <div className="au d2" style={{ display:"flex", alignItems:"center", marginBottom:28 }}>
+          {stepLabels.map((l,i) => {
+            const n = i+1;
+            const done = step > n;
+            const active = step === n;
+            return (
+              <div key={i} style={{ display:"flex", alignItems:"center", flex:i<3 ? 1 : "auto" }}>
+                <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:5 }}>
+                  <div className={`step-dot ${done ? "done" : active ? "active" : "idle"}`}>
+                    {done ? <Check size={14}/> : n}
+                  </div>
+                  <span
+                    className="hide-sm"
+                    style={{
+                      fontSize:10, fontWeight:700,
+                      color:active ? "#1840A0" : done ? "#059669" : "#94A3B8",
+                      whiteSpace:"nowrap"
+                    }}
+                  >
+                    {l}
+                  </span>
+                </div>
+                {i<3 && <div className={`step-line ${done ? "done" : "idle"}`}/>}
+              </div>
+            );
+          })}
+        </div>
+
+        <form
+          onSubmit={(e) => e.preventDefault()}
+          className={`card ${animClass}`}
+          style={{ padding:"32px 28px" }}
+        >
+          {step===1 && (
+            <div>
+              <h3 style={{ fontSize:17, fontWeight:800, color:"#0F1F4B", marginBottom:6 }}>Datos de contacto</h3>
+              <p style={{ fontSize:13, color:"#94A3B8", marginBottom:24 }}>Esta información solo se comparte cuando hay interés mutuo.</p>
+
+              <FormField label="Nombre completo *">
+                <input
+                  className="pdy-input"
+                  placeholder="Ej. María Guadalupe Rodríguez García"
+                  value={form.nombre}
+                  onChange={(e)=>upd("nombre",e.target.value)}
+                />
+              </FormField>
+
+              <FormField label="Número de WhatsApp *" tip="Solo se mostrará a docentes con quienes hayas hecho match.">
+                <input
+                  className="pdy-input"
+                  placeholder="999 000 0000"
+                  value={form.whatsapp}
+                  onChange={(e)=>upd("whatsapp",e.target.value)}
+                />
+              </FormField>
+
+              <FormField label="Correo electrónico">
+                <input
+                  className="pdy-input"
+                  placeholder="correo@ejemplo.com"
+                  type="email"
+                  value={form.correo}
+                  onChange={(e)=>upd("correo",e.target.value)}
+                />
+              </FormField>
+
+              <FormField label="Último grado de estudios *">
+                <SelectWrapper>
+                  <select className="pdy-select" value={form.grado} onChange={(e)=>upd("grado",e.target.value)}>
+                    <option value="">Selecciona...</option>
+                    {GRADOS.map(g => <option key={g}>{g}</option>)}
+                  </select>
+                </SelectWrapper>
+              </FormField>
+
+              <Divider/>
+
+              <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
+                <label style={{ display:"flex", gap:12, alignItems:"flex-start", cursor:"pointer" }}>
+                  <input type="checkbox" style={{ marginTop:2 }} checked={form.alertas} onChange={(e)=>upd("alertas",e.target.checked)}/>
+                  <div>
+                    <div style={{ fontSize:14, fontWeight:600, color:"#1E293B" }}>Recibir alertas de nuevas coincidencias</div>
+                    <div style={{ fontSize:12, color:"#94A3B8", marginTop:2 }}>Te avisaremos cuando aparezcan docentes compatibles con tu perfil.</div>
+                  </div>
+                </label>
+
+                <label style={{
+                  display:"flex", gap:12, alignItems:"flex-start", cursor:"pointer",
+                  background:"#F8FAFC", borderRadius:12, padding:"12px 14px", border:"1.5px solid #E2E8F0"
+                }}>
+                  <input type="checkbox" style={{ marginTop:2 }} checked={form.formacion} onChange={(e)=>upd("formacion",e.target.checked)}/>
+                  <div>
+                    <div style={{ display:"flex", alignItems:"center", gap:6 }}>
+                      <span style={{ fontSize:14, fontWeight:600, color:"#1E293B" }}>Información sobre formación académica</span>
+                      <span style={{ fontSize:10, background:"#EFF6FF", color:"#2563EB", borderRadius:10, padding:"2px 8px", fontWeight:700 }}>Opcional</span>
+                    </div>
+                    <div style={{ fontSize:12, color:"#94A3B8", marginTop:2, lineHeight:1.5 }}>
+                      Acepto recibir orientación sobre opciones de posgrado y actualización docente relacionadas con mi grado de estudios actual.
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+          )}
+
+          {step===2 && (
+            <div>
+              <h3 style={{ fontSize:17, fontWeight:800, color:"#0F1F4B", marginBottom:6 }}>Tu perfil laboral actual</h3>
+              <p style={{ fontSize:13, color:"#94A3B8", marginBottom:24 }}>Esta información ayuda a encontrar coincidencias realmente compatibles.</p>
+
+              <FormField label="Nivel educativo *" tip="Debes coincidir en nivel con el docente que busca permuta.">
+                <SelectWrapper>
+                  <select className="pdy-select" value={form.nivel} onChange={(e)=>upd("nivel",e.target.value)}>
+                    <option value="">Selecciona...</option>
+                    {NIVELES.map(n => <option key={n}>{n}</option>)}
+                  </select>
+                </SelectWrapper>
+              </FormField>
+
+              <FormField label="Función *">
+                <SelectWrapper>
+                  <select className="pdy-select" value={form.funcion} onChange={(e)=>upd("funcion",e.target.value)}>
+                    <option value="">Selecciona...</option>
+                    {FUNCIONES.map(f => <option key={f}>{f}</option>)}
+                  </select>
+                </SelectWrapper>
+              </FormField>
+
+              <FormField label="Turno *">
+                <div style={{ display:"flex", gap:10, flexWrap:"wrap" }}>
+                  {TURNOS.map(t => (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => upd("turno",t)}
+                      style={{
+                        flex:"1 1 120px", padding:"10px 8px", borderRadius:11, cursor:"pointer", fontSize:13,
+                        fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:form.turno===t ? 700 : 500,
+                        border:form.turno===t ? "2px solid #2563EB" : "2px solid #E2E8F0",
+                        background:form.turno===t ? "#EFF6FF" : "white",
+                        color:form.turno===t ? "#1D4ED8" : "#64748B", transition:"all .15s ease"
+                      }}
+                    >
+                      {t}
+                    </button>
+                  ))}
+                </div>
+              </FormField>
+
+              <FormField label="Municipio actual *" tip="Se mostrará como zona general, sin dirección exacta.">
+                <SelectWrapper>
+                  <select className="pdy-select" value={form.municipioActual} onChange={(e)=>upd("municipioActual",e.target.value)}>
+                    <option value="">Selecciona...</option>
+                    {MUNICIPIOS.map(m => <option key={m}>{m}</option>)}
+                  </select>
+                </SelectWrapper>
+              </FormField>
+
+              <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:14 }}>
+                <FormField label="Sostenimiento">
+                  <SelectWrapper>
+                    <select className="pdy-select" value={form.sostenimiento} onChange={(e)=>upd("sostenimiento",e.target.value)}>
+                      <option value="">Selecciona...</option>
+                      {SOSTENIMIENTO.map(s => <option key={s}>{s}</option>)}
+                    </select>
+                  </SelectWrapper>
+                </FormField>
+
+                <FormField label="Tipo de plaza">
+                  <SelectWrapper>
+                    <select className="pdy-select" value={form.tipoPlaza} onChange={(e)=>upd("tipoPlaza",e.target.value)}>
+                      {TIPOS_PLAZA.map(t => <option key={t}>{t}</option>)}
+                    </select>
+                  </SelectWrapper>
+                </FormField>
+              </div>
+
+              <div style={{
+                background:"#F8FAFC", borderRadius:14, padding:"14px 16px",
+                border:"1.5px solid #E2E8F0", display:"flex", gap:10, alignItems:"flex-start"
+              }}>
+                <Info size={16} style={{ color:"#2563EB", marginTop:1 }}/>
+                <div>
+                  <div style={{ fontSize:13, fontWeight:700, color:"#1E293B", marginBottom:3 }}>
+                    Participan solo docentes con base o basificados
+                  </div>
+                  <div style={{ fontSize:12, color:"#64748B", lineHeight:1.5 }}>
+                    En este piloto participan únicamente personas con base o basificadas.
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {step===3 && (
+            <div>
+              <h3 style={{ fontSize:17, fontWeight:800, color:"#0F1F4B", marginBottom:6 }}>¿A dónde quieres ir?</h3>
+              <p style={{ fontSize:13, color:"#94A3B8", marginBottom:24 }}>Mientras más flexible seas, más coincidencias encontrarás.</p>
+
+              <FormField label="Municipio deseado *">
+                <SelectWrapper>
+                  <select className="pdy-select" value={form.municipioDeseado} onChange={(e)=>upd("municipioDeseado",e.target.value)}>
+                    <option value="">Selecciona municipio destino...</option>
+                    {MUNICIPIOS.map(m => <option key={m}>{m}</option>)}
+                  </select>
+                </SelectWrapper>
+              </FormField>
+
+              <FormField label="Radio de búsqueda" tip="Si no hay coincidencia exacta, podemos mostrarte opciones cercanas y compatibles.">
+                <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
+                  {RADIOS.map(r => (
+                    <label key={r} style={{
+                      display:"flex", alignItems:"center", gap:10, cursor:"pointer",
+                      padding:"10px 14px", borderRadius:11, transition:"all .15s ease",
+                      border:form.radio===r ? "2px solid #2563EB" : "2px solid #E2E8F0",
+                      background:form.radio===r ? "#EFF6FF" : "white"
+                    }}>
+                      <input type="radio" name="radio" checked={form.radio===r} onChange={()=>upd("radio",r)} style={{ accentColor:"#2563EB" }}/>
+                      <span style={{
+                        fontSize:13, fontWeight:form.radio===r ? 700 : 500,
+                        color:form.radio===r ? "#1D4ED8" : "#475569"
+                      }}>
+                        {r}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </FormField>
+
+              <div style={{
+                background:"#F0FDF4", borderRadius:14, padding:"14px 16px",
+                border:"1.5px solid #BBF7D0", display:"flex", gap:10, alignItems:"flex-start"
+              }}>
+                <CheckCircle size={16} style={{ color:"#059669", marginTop:1 }}/>
+                <div>
+                  <div style={{ fontSize:13, fontWeight:700, color:"#065F46", marginBottom:3 }}>
+                    Recomendaciones inteligentes activadas
+                  </div>
+                  <div style={{ fontSize:12, color:"#166534", lineHeight:1.5 }}>
+                    Si no existe una coincidencia exacta, la plataforma buscará docentes compatibles
+                    en municipios cercanos dentro del radio seleccionado.
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {step===4 && (
+            <div style={{ textAlign:"center" }}>
+              <div style={{
+                width:64, height:64, borderRadius:20, background:"linear-gradient(135deg,#059669,#10B981)",
+                display:"flex", alignItems:"center", justifyContent:"center", margin:"0 auto 16px", color:"white"
+              }}>
+                <CheckCircle size={28}/>
+              </div>
+
+              <h3 className="pdy-serif" style={{ fontSize:"1.4rem", fontWeight:900, color:"#0F1F4B", marginBottom:6 }}>
+                ¡Perfil listo!
+              </h3>
+              <p style={{ fontSize:14, color:"#64748B", marginBottom:24 }}>
+                Hemos encontrado <strong style={{ color:"#1D4ED8" }}>3 coincidencias compatibles</strong> para tu perfil.
+              </p>
+
+              <div style={{ textAlign:"left", display:"flex", flexDirection:"column", gap:10, marginBottom:24 }}>
+                {[
+                  { label:"Nombre", val:form.nombre||"No ingresado", icon:<UserCheck size={14}/> },
+                  { label:"Nivel", val:form.nivel||"No seleccionado", icon:<GraduationCap size={14}/> },
+                  { label:"Función", val:form.funcion||"No seleccionada", icon:<Briefcase size={14}/> },
+                  { label:"Turno", val:form.turno||"No seleccionado", icon:<Clock size={14}/> },
+                  { label:"Municipio actual", val:form.municipioActual||"No seleccionado", icon:<MapPin size={14}/> },
+                  { label:"Municipio destino", val:form.municipioDeseado||"No seleccionado", icon:<Target size={14}/> },
+                  { label:"Radio", val:form.radio, icon:<MapIcon size={14}/> },
+                  { label:"Sostenimiento", val:form.sostenimiento||"No seleccionado", icon:<Building size={14}/> },
+                  { label:"Tipo de plaza", val:form.tipoPlaza||"Basificado", icon:<Briefcase size={14}/> },
+                ].map((r,i) => (
+                  <div key={i} style={{
+                    display:"flex", alignItems:"center", gap:10, justifyContent:"space-between",
+                    background:"#F8FAFC", borderRadius:10, padding:"10px 14px"
+                  }}>
+                    <div style={{ display:"flex", alignItems:"center", gap:7 }}>
+                      <span style={{ color:"#94A3B8" }}>{r.icon}</span>
+                      <span style={{ fontSize:13, color:"#94A3B8", fontWeight:600 }}>{r.label}</span>
+                    </div>
+                    <span style={{ fontSize:13, fontWeight:700, color:"#1E293B" }}>{r.val}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div style={{
+                background:"#FFF7ED", borderRadius:12, padding:"12px 16px",
+                border:"1.5px solid #FED7AA", display:"flex", gap:8, alignItems:"flex-start",
+                textAlign:"left", marginBottom:24
+              }}>
+                <AlertTriangle size={14} style={{ color:"#D97706", marginTop:1 }}/>
+                <p style={{ fontSize:12, color:"#92400E", lineHeight:1.5, margin:0 }}>
+                  Esta plataforma es solo una herramienta de búsqueda. No realiza trámites oficiales
+                  ni garantiza la autorización de la permuta ante las autoridades educativas.
+                </p>
+              </div>
+            </div>
+          )}
+
+          <div style={{ display:"flex", justifyContent:"space-between", marginTop:24, gap:12 }}>
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={goPrev}
+              style={{
+                padding:"11px 20px", fontSize:14, display:"flex",
+                alignItems:"center", gap:6, visibility:step>1 ? "visible" : "hidden"
+              }}
+            >
+              <ChevronLeft size={14}/> Anterior
+            </button>
+
+            {step<4 ? (
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={goNext}
+                disabled={step===1 ? !canNext1 : step===2 ? !canNext2 : step===3 ? !canNext3 : false}
+                style={{
+                  padding:"11px 24px", fontSize:14, display:"flex", alignItems:"center", gap:6,
+                  opacity:(step===1 ? !canNext1 : step===2 ? !canNext2 : step===3 ? !canNext3 : false) ? .5 : 1
+                }}
+              >
+                Continuar <ChevronRight size={14}/>
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn-match"
+                onClick={() => { addToast("¡Perfil guardado! Revisa tus coincidencias.","success"); setView("matches"); }}
+                style={{ padding:"11px 24px", fontSize:14, flex:1 }}
+              >
+                <Sparkles size={14}/> Ver mis coincidencias
+              </button>
+            )}
+          </div>
+        </form>
+
+        <p style={{ textAlign:"center", marginTop:16, fontSize:12, color:"#94A3B8" }}>
+          Secciones 33 y 57 SNTE · Yucatán · Demo Piloto
+        </p>
+      </div>
+    </div>
+  );
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   CONTACT MODAL
+═══════════════════════════════════════════════════════════════ */
+const ContactModal = ({ match, onClose, addToast }) => {
+  const [step, setStep] = useState("warning");
+
+  return (
+    <div className="modal-overlay" onClick={onClose} style={{
+      position:"fixed", inset:0, background:"rgba(15,20,40,.55)",
+      display:"flex", alignItems:"center", justifyContent:"center", zIndex:500, padding:16
+    }}>
+      <div className="modal-box card" onClick={(e)=>e.stopPropagation()} style={{ width:"100%", maxWidth:460, padding:0, overflow:"hidden" }}>
+        {step==="warning" ? (
+          <>
+            <div style={{ background:"linear-gradient(135deg,#0F2D6B,#1840A0)", padding:"24px 24px 20px", position:"relative" }}>
+              <button onClick={onClose} className="btn-ghost" style={{ position:"absolute", top:12, right:12, padding:6, borderRadius:8, color:"rgba(255,255,255,.7)" }}>
+                <X size={16}/>
+              </button>
+              <div style={{ display:"flex", gap:12, alignItems:"center" }}>
+                <div style={{ width:44, height:44, borderRadius:12, background:"rgba(255,255,255,.15)", display:"flex", alignItems:"center", justifyContent:"center", color:"white" }}>
+                  <Shield size={20}/>
+                </div>
+                <div>
+                  <div style={{ color:"white", fontWeight:800, fontSize:16 }}>Aviso de seguridad</div>
+                  <div style={{ color:"rgba(255,255,255,.65)", fontSize:12 }}>Antes de ver los datos de contacto</div>
+                </div>
+              </div>
+            </div>
+
+            <div style={{ padding:"24px" }}>
+              <p style={{ fontSize:14, color:"#475569", lineHeight:1.7, marginBottom:20 }}>
+                Estás a punto de ver los datos de contacto de este docente. Por favor, lee los siguientes puntos antes de continuar.
+              </p>
+
+              <div style={{ display:"flex", flexDirection:"column", gap:10, marginBottom:22 }}>
+                {[
+                  ["Verifica la información antes de avanzar al trámite.","#2563EB"],
+                  ["No compartas documentos oficiales por canales no verificados.","#D97706"],
+                  ["Nunca realices pagos ni depósitos a ninguna persona.","#DC2626"],
+                  ["El trámite oficial debe hacerse ante la autoridad educativa.","#059669"],
+                  ["Si te reúnes con un docente, hazlo en un lugar seguro y conocido.","#7C3AED"],
+                ].map(([t,c],i) => (
+                  <div key={i} style={{ display:"flex", gap:10, alignItems:"flex-start" }}>
+                    <div style={{ width:6, height:6, borderRadius:"50%", background:c, marginTop:6 }}/>
+                    <span style={{ fontSize:13, color:"#475569", lineHeight:1.5 }}>{t}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div style={{ background:"#FFF7ED", borderRadius:12, padding:"12px 16px", border:"1.5px solid #FED7AA", display:"flex", gap:8, marginBottom:20 }}>
+                <AlertTriangle size={14} style={{ color:"#D97706", marginTop:1 }}/>
+                <p style={{ fontSize:12, color:"#92400E", lineHeight:1.5, margin:0 }}>
+                  Esta plataforma no valida plazas ni garantiza la autorización de la permuta. Confirma siempre el trámite por la vía oficial.
+                </p>
+              </div>
+
+              <button className="btn-primary" onClick={() => setStep("contact")} style={{ width:"100%", padding:"13px", fontSize:14, display:"flex", alignItems:"center", justifyContent:"center", gap:8 }}>
+                Entendido, ver contacto <ChevronRight size={14}/>
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <div style={{ background:"linear-gradient(135deg,#059669,#10B981)", padding:"20px 24px", position:"relative" }}>
+              <button onClick={onClose} className="btn-ghost" style={{ position:"absolute", top:12, right:12, padding:6, borderRadius:8, color:"rgba(255,255,255,.7)" }}>
+                <X size={16}/>
+              </button>
+              <div style={{ display:"flex", gap:10, alignItems:"center" }}>
+                <div style={{ width:40, height:40, borderRadius:11, background:"rgba(255,255,255,.2)", display:"flex", alignItems:"center", justifyContent:"center", color:"white" }}>
+                  <CheckCircle size={18}/>
+                </div>
+                <div>
+                  <div style={{ color:"white", fontWeight:800, fontSize:15 }}>¡Match confirmado!</div>
+                  <div style={{ color:"rgba(255,255,255,.75)", fontSize:12 }}>Datos desbloqueados · {match.compat}% compatible</div>
+                </div>
+              </div>
+            </div>
+
+            <div style={{ padding:"24px" }}>
+              <div style={{ display:"flex", gap:14, alignItems:"center", marginBottom:20, background:"#F8FAFC", borderRadius:14, padding:"14px 16px" }}>
+                <div style={{
+                  width:48, height:48, borderRadius:13, background:match.colorBg,
+                  display:"flex", alignItems:"center", justifyContent:"center",
+                  fontSize:16, fontWeight:800, color:match.colorText, flexShrink:0
+                }}>
+                  {match.initials}
+                </div>
+                <div>
+                  <div style={{ fontWeight:800, color:"#0F1F4B", fontSize:15 }}>{match.initials} · {match.nivel}</div>
+                  <div style={{ display:"flex", gap:6, marginTop:4, flexWrap:"wrap" }}>
+                    <Badge variant="green">{match.tipo}</Badge>
+                    <Badge variant="blue">{match.compat}% compatible</Badge>
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ display:"flex", flexDirection:"column", gap:10, marginBottom:20 }}>
+                {[
+                  { icon:<Phone size={15}/>, label:"WhatsApp", val:"999 *** ****", color:"#25D366", note:"Verificar antes de compartir datos" },
+                  { icon:<Mail size={15}/>, label:"Correo electrónico", val:"d***@educacion.gob.mx", color:"#2563EB" },
+                  { icon:<GraduationCap size={15}/>, label:"Grado de estudios", val:match.grado, color:"#7C3AED" },
+                  { icon:<MapPin size={15}/>, label:"Ruta de permuta", val:`${match.municipioActual} → ${match.municipioDeseado}`, color:"#059669" },
+                ].map((f,i) => (
+                  <div key={i} style={{ display:"flex", gap:12, alignItems:"center", background:"white", border:"1.5px solid #E2E8F0", borderRadius:12, padding:"11px 14px" }}>
+                    <span style={{ color:f.color }}>{f.icon}</span>
+                    <div style={{ flex:1 }}>
+                      <div style={{ fontSize:11, color:"#94A3B8", fontWeight:700 }}>{f.label}</div>
+                      <div style={{ fontSize:14, fontWeight:700, color:"#1E293B" }}>{f.val}</div>
+                      {f.note && <div style={{ fontSize:11, color:"#D97706", marginTop:2 }}>{f.note}</div>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div style={{ display:"flex", gap:10 }}>
+                <button className="btn-match" onClick={() => addToast("Abriendo WhatsApp... (demo)","success")} style={{ flex:1, padding:"11px", fontSize:13, justifyContent:"center" }}>
+                  <MessageSquare size={14}/> Abrir chat demo
+                </button>
+                <button className="btn-ghost" onClick={() => { addToast("Reporte enviado. Lo revisaremos pronto.","success"); onClose(); }} style={{ padding:"11px 14px", border:"1.5px solid #FCA5A5", borderRadius:12, color:"#DC2626", fontSize:13, display:"flex", alignItems:"center", gap:5 }}>
+                  <Flag size={13}/> Reportar
+                </button>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   REPORT MODAL
+═══════════════════════════════════════════════════════════════ */
+const ReportModal = ({ onClose, onConfirm }) => {
+  const [reason, setReason] = useState("");
+  const [comment, setComment] = useState("");
+  const reasons = ["Perfil sospechoso","Información engañosa","Posible fraude","Acoso u hostigamiento","Otro motivo"];
+
+  return (
+    <div className="modal-overlay" onClick={onClose} style={{
+      position:"fixed", inset:0, background:"rgba(15,20,40,.5)",
+      display:"flex", alignItems:"center", justifyContent:"center", zIndex:500, padding:16
+    }}>
+      <div className="modal-box card" onClick={(e)=>e.stopPropagation()} style={{ width:"100%", maxWidth:400, padding:0, overflow:"hidden" }}>
+        <div style={{
+          padding:"20px 22px", borderBottom:"1px solid #FEE2E2",
+          display:"flex", justifyContent:"space-between", alignItems:"center",
+          background:"#FEF2F2"
+        }}>
+          <div style={{ display:"flex", gap:8, alignItems:"center" }}>
+            <Flag size={16} style={{ color:"#DC2626" }}/>
+            <span style={{ fontWeight:800, fontSize:15, color:"#B91C1C" }}>Reportar perfil</span>
+          </div>
+          <button onClick={onClose} className="btn-ghost" style={{ padding:4, borderRadius:7, color:"#94A3B8" }}>
+            <X size={15}/>
+          </button>
+        </div>
+
+        <div style={{ padding:"20px 22px" }}>
+          <p style={{ fontSize:13, color:"#64748B", marginBottom:16, lineHeight:1.6 }}>
+            ¿Por qué deseas reportar este perfil? Tu reporte es anónimo.
+          </p>
+
+          <div style={{ display:"flex", flexDirection:"column", gap:8, marginBottom:16 }}>
+            {reasons.map(r => (
+              <label key={r} style={{
+                display:"flex", gap:10, alignItems:"center", cursor:"pointer",
+                padding:"9px 12px", borderRadius:10,
+                border:reason===r ? "2px solid #EF4444" : "2px solid #E2E8F0",
+                background:reason===r ? "#FEF2F2" : "white", transition:"all .15s"
+              }}>
+                <input type="radio" name="reason" checked={reason===r} onChange={()=>setReason(r)} style={{ accentColor:"#EF4444" }}/>
+                <span style={{ fontSize:13, fontWeight:reason===r ? 700 : 500, color:reason===r ? "#B91C1C" : "#475569" }}>{r}</span>
+              </label>
+            ))}
+          </div>
+
+          <textarea
+            className="pdy-input"
+            style={{ resize:"vertical", minHeight:70, marginBottom:16 }}
+            placeholder="Comentario adicional (opcional)"
+            value={comment}
+            onChange={(e)=>setComment(e.target.value)}
+          />
+
+          <div style={{ display:"flex", gap:10 }}>
+            <button className="btn-secondary" onClick={onClose} style={{ flex:1, padding:"11px", fontSize:13 }}>
+              Cancelar
+            </button>
+            <button
+              onClick={() => { onConfirm(); onClose(); }}
+              disabled={!reason}
+              style={{
+                flex:1, padding:"11px", fontSize:13, borderRadius:12, border:"none",
+                cursor:reason ? "pointer" : "not-allowed",
+                background:reason ? "#DC2626" : "#FCA5A5", color:"white",
+                fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:700
+              }}
+            >
+              Enviar reporte
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   MATCH CARD
+═══════════════════════════════════════════════════════════════ */
+const MatchCard = ({ m, interested, reported, onInterest, onContact, onReport }) => {
+  const isMutual = m.mutual && interested;
+
+  return (
+    <div className={`match-card ${isMutual ? "mutual" : ""}`} style={{ padding:20, position:"relative", overflow:"hidden" }}>
+      {isMutual && <div style={{ position:"absolute", top:0, left:0, right:0, height:3, background:"linear-gradient(90deg,#059669,#10B981,#34D399)" }}/>}
+      {isMutual && (
+        <div style={{
+          background:"linear-gradient(135deg,#059669,#10B981)",
+          borderRadius:"0 0 12px 12px", padding:"5px 12px", textAlign:"center",
+          marginBottom:12, display:"flex", alignItems:"center", justifyContent:"center", gap:6
+        }}>
+          <Sparkles size={11} style={{ color:"white" }}/>
+          <span style={{ fontSize:11, fontWeight:800, color:"white", letterSpacing:".02em" }}>¡INTERÉS MUTUO!</span>
+        </div>
+      )}
+
+      <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", marginBottom:12 }}>
+        <div style={{ display:"flex", gap:10, alignItems:"center" }}>
+          <div style={{
+            width:44, height:44, borderRadius:12, background:m.colorBg,
+            display:"flex", alignItems:"center", justifyContent:"center",
+            fontSize:14, fontWeight:900, color:m.colorText
+          }}>
+            {m.initials}
+          </div>
+          <div>
+            <div style={{ fontWeight:700, fontSize:14, color:"#1E293B", marginBottom:2 }}>
+              {m.nivel} · {m.funcion.split(" ")[0]}
+            </div>
+            <div style={{ fontSize:12, color:"#94A3B8", display:"flex", alignItems:"center", gap:4 }}>
+              <Clock size={10}/>{m.turno}
+            </div>
+          </div>
+        </div>
+        <CompatRing pct={m.compat}/>
+      </div>
+
+      <div style={{ display:"flex", gap:5, flexWrap:"wrap", marginBottom:12 }}>
+        <CompatBadge tipo={m.tipo}/>
+        <Badge variant="gray"><MapPin size={10}/> {m.distancia}</Badge>
+      </div>
+
+      <div style={{ background:"#F8FAFC", borderRadius:12, padding:"10px 14px", marginBottom:12 }}>
+        <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
+          <div style={{ textAlign:"center", flex:1 }}>
+            <div style={{ fontSize:10, color:"#94A3B8", fontWeight:700, marginBottom:2 }}>DESDE</div>
+            <div style={{ fontSize:14, fontWeight:800, color:"#1E293B" }}>{m.municipioActual}</div>
+            <div style={{ fontSize:10, color:"#94A3B8" }}>{m.zonaActual}</div>
+          </div>
+          <div style={{ color:"#CBD5E1", padding:"0 8px" }}><ArrowRight size={14}/></div>
+          <div style={{ textAlign:"center", flex:1 }}>
+            <div style={{ fontSize:10, color:"#94A3B8", fontWeight:700, marginBottom:2 }}>BUSCA</div>
+            <div style={{ fontSize:14, fontWeight:800, color:"#2563EB" }}>{m.municipioDeseado}</div>
+            <div style={{ fontSize:10, color:"#94A3B8" }}>{m.zonaDeseada}</div>
+          </div>
+        </div>
+      </div>
+
+      <div style={{ display:"flex", gap:6, flexWrap:"wrap", marginBottom:14 }}>
+        <Badge variant="gray"><GraduationCap size={10}/> {m.grado}</Badge>
+        <Badge variant="gray"><Briefcase size={10}/> {m.sostenimiento}</Badge>
+        <Badge variant="gray"><Calendar size={10}/> {m.antiguedad}</Badge>
+        <Badge variant="teal"><CheckCircle size={10}/> {m.tipoPlaza}</Badge>
+      </div>
+
+      {reported ? (
+        <div style={{ background:"#FEF2F2", borderRadius:11, padding:"10px 14px", display:"flex", alignItems:"center", gap:8, border:"1px solid #FECACA" }}>
+          <Flag size={13} style={{ color:"#DC2626" }}/>
+          <span style={{ fontSize:12, fontWeight:700, color:"#B91C1C" }}>Perfil reportado. En revisión.</span>
+        </div>
+      ) : isMutual ? (
+        <div style={{ display:"flex", gap:8 }}>
+          <button className="btn-match" onClick={onContact} style={{ flex:1, padding:"10px", fontSize:13, justifyContent:"center" }}>
+            <Eye size={14}/> Ver contacto
+          </button>
+          <button className="btn-ghost" onClick={onReport} style={{ padding:"10px 12px", border:"1.5px solid #E2E8F0", borderRadius:11, color:"#94A3B8" }}>
+            <Flag size={13}/>
+          </button>
+        </div>
+      ) : (
+        <div style={{ display:"flex", gap:8 }}>
+          <button className={`btn-interest ${interested ? "active" : ""}`} onClick={onInterest} style={{ flex:1, padding:"10px", fontSize:13, justifyContent:"center" }}>
+            <Heart size={13} style={{ color:interested ? "#059669" : "#64748B" }}/>
+            {interested ? "¡Interesado!" : "Me interesa"}
+          </button>
+          <button className="btn-ghost" onClick={onReport} style={{ padding:"10px 12px", border:"1.5px solid #E2E8F0", borderRadius:11, color:"#94A3B8" }}>
+            <Flag size={13}/>
+          </button>
+        </div>
+      )}
+    </div>
+  );
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   MATCHES
+═══════════════════════════════════════════════════════════════ */
+const MatchesView = ({ setView, addToast }) => {
+  const [interests, setInterests] = useState(new Set());
+  const [reported, setReported] = useState(new Set());
+  const [contactMatch, setContactMatch] = useState(null);
+  const [reportMatch, setReportMatch] = useState(null);
+  const [filter, setFilter] = useState("Todos");
+  const [nivelFilter, setNivelFilter] = useState("Todos");
+
+  const filters = ["Todos","Ideal","Cercana","Compatible"];
+  const niveles = ["Todos","Primaria","Preescolar","Secundaria","Telesecundaria","CAM"];
+
+  const toggleInterest = (id) => {
+    setInterests(p => {
+      const n = new Set(p);
+      n.has(id) ? n.delete(id) : n.add(id);
+      return n;
+    });
+    const m = MOCK_MATCHES.find(x => x.id===id);
+    if (!interests.has(id) && m?.mutual) addToast("¡Interés mutuo! Ya puedes ver el contacto. 🎉","success");
+  };
+
+  const filtered = MOCK_MATCHES.filter(m => {
+    if (filter !== "Todos" && m.tipo !== filter) return false;
+    if (nivelFilter !== "Todos" && m.nivel !== nivelFilter) return false;
+    return true;
+  });
+
+  const mutualCount = MOCK_MATCHES.filter(m => m.mutual && interests.has(m.id)).length;
+
+  return (
+    <div style={{ maxWidth:1100, margin:"0 auto", padding:"32px 24px" }}>
+      <div className="au" style={{ marginBottom:24 }}>
+        <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", flexWrap:"wrap", gap:16 }}>
+          <div>
+            <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:6 }}>
+              <h1 className="pdy-serif" style={{ fontSize:"1.8rem", fontWeight:900, color:"#0F1F4B" }}>Coincidencias</h1>
+              <span style={{ background:"#DBEAFE", color:"#1D4ED8", borderRadius:20, padding:"3px 12px", fontSize:13, fontWeight:800 }}>
+                {filtered.length}
+              </span>
+            </div>
+            <p style={{ fontSize:14, color:"#64748B" }}>
+              Hemos encontrado <strong>{MOCK_MATCHES.length} docentes compatibles</strong> con tu perfil.
+              {mutualCount>0 && <span style={{ color:"#059669", fontWeight:700 }}> · {mutualCount} con interés mutuo 🎉</span>}
+            </p>
+          </div>
+          <button className="btn-primary" onClick={() => setView("onboarding")} style={{ padding:"10px 18px", fontSize:13, display:"flex", alignItems:"center", gap:6 }}>
+            <RefreshCw size={13}/> Actualizar perfil
+          </button>
+        </div>
+      </div>
+
+      <div className="au d2" style={{
+        background:"linear-gradient(135deg,#0F2D6B,#1840A0)", borderRadius:16,
+        padding:"14px 20px", marginBottom:24, display:"flex", alignItems:"center", gap:12
+      }}>
+        <div style={{ width:32, height:32, borderRadius:8, background:"rgba(255,255,255,.15)", display:"flex", alignItems:"center", justifyContent:"center", color:"white" }}>
+          <Bell size={15}/>
+        </div>
+        <p style={{ fontSize:13, color:"rgba(255,255,255,.9)", margin:0, flex:1 }}>
+          <strong>Hay una coincidencia nueva dentro de tu perímetro de búsqueda.</strong> Revisa los perfiles marcados como "Ideal" para mejores resultados.
+        </p>
+        <span style={{ background:"#DCFCE7", color:"#15803D", borderRadius:20, padding:"3px 10px", fontSize:11, fontWeight:800 }}>Nuevo</span>
+      </div>
+
+      <div className="au d3 card-sm" style={{ padding:"14px 18px", marginBottom:24, display:"flex", flexWrap:"wrap", gap:14, alignItems:"center" }}>
+        <div style={{ display:"flex", alignItems:"center", gap:8 }}>
+          <Filter size={14} style={{ color:"#94A3B8" }}/>
+          <span style={{ fontSize:13, fontWeight:700, color:"#64748B" }}>Tipo:</span>
+          <div style={{ display:"flex", gap:5, flexWrap:"wrap" }}>
+            {filters.map(f => (
+              <button
+                key={f}
+                onClick={() => setFilter(f)}
+                style={{
+                  padding:"5px 12px", borderRadius:20, border:"1.5px solid",
+                  borderColor:filter===f ? "#2563EB" : "#E2E8F0",
+                  background:filter===f ? "#EFF6FF" : "white",
+                  color:filter===f ? "#1D4ED8" : "#64748B",
+                  fontSize:12, fontWeight:700, cursor:"pointer", fontFamily:"'Plus Jakarta Sans',sans-serif"
+                }}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ display:"flex", alignItems:"center", gap:8 }}>
+          <Layers size={14} style={{ color:"#94A3B8" }}/>
+          <span style={{ fontSize:13, fontWeight:700, color:"#64748B" }}>Nivel:</span>
+          <SelectWrapper>
+            <select className="pdy-select" value={nivelFilter} onChange={(e)=>setNivelFilter(e.target.value)} style={{ padding:"5px 28px 5px 10px", fontSize:12, borderRadius:20, width:"auto" }}>
+              {niveles.map(n => <option key={n}>{n}</option>)}
+            </select>
+          </SelectWrapper>
+        </div>
+      </div>
+
+      {filtered.length===0 ? (
+        <div style={{ textAlign:"center", padding:"60px 20px", color:"#94A3B8" }}>
+          <Search size={40} style={{ margin:"0 auto 12px", display:"block" }}/>
+          <p style={{ fontWeight:700, fontSize:16, color:"#475569" }}>Sin coincidencias con ese filtro</p>
+          <p style={{ fontSize:14 }}>Prueba con otro tipo de coincidencia o nivel educativo.</p>
+        </div>
+      ) : (
+        <div className="match-grid au d4" style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(290px,1fr))", gap:18 }}>
+          {filtered.map(m => (
+            <MatchCard
+              key={m.id}
+              m={m}
+              interested={interests.has(m.id)}
+              reported={reported.has(m.id)}
+              onInterest={() => toggleInterest(m.id)}
+              onContact={() => setContactMatch(m)}
+              onReport={() => setReportMatch(m)}
+            />
+          ))}
+        </div>
+      )}
+
+      <div className="au" style={{
+        marginTop:36, background:"#F8FAFC", borderRadius:16,
+        padding:"18px 22px", border:"1.5px solid #E2E8F0",
+        display:"flex", gap:12, alignItems:"flex-start"
+      }}>
+        <Info size={16} style={{ color:"#94A3B8", marginTop:1 }}/>
+        <p style={{ fontSize:12, color:"#94A3B8", lineHeight:1.7, margin:0 }}>
+          <strong style={{ color:"#64748B" }}>Aviso importante:</strong> Esta plataforma es una herramienta de búsqueda y orientación para docentes.
+          No realiza trámites oficiales, no valida plazas ni garantiza la autorización de la permuta ante las autoridades educativas del estado de Yucatán.
+          La información mostrada corresponde a datos autodeclarados por los docentes registrados.
+        </p>
+      </div>
+
+      {contactMatch && <ContactModal match={contactMatch} addToast={addToast} onClose={() => setContactMatch(null)}/>}
+      {reportMatch && (
+        <ReportModal
+          onClose={() => setReportMatch(null)}
+          onConfirm={() => {
+            setReported(p => {
+              const n = new Set(p);
+              n.add(reportMatch.id);
+              return n;
+            });
+            addToast("Reporte enviado. Lo revisaremos a la brevedad.","success");
+          }}
+        />
+      )}
+    </div>
+  );
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   GUIDELINES
+═══════════════════════════════════════════════════════════════ */
+const GuidelinesView = () => (
+  <div style={{ maxWidth:960, margin:"0 auto", padding:"40px 24px" }}>
+    <div className="au" style={{ marginBottom:36 }}>
+      <div style={{
+        display:"inline-flex", alignItems:"center", gap:6, background:"#EFF6FF",
+        color:"#2563EB", borderRadius:20, padding:"5px 14px",
+        fontSize:12, fontWeight:700, letterSpacing:".04em", textTransform:"uppercase", marginBottom:12
+      }}>
+        <FileText size={11}/>Orientación oficial
+      </div>
+      <h1 className="pdy-serif au" style={{ fontSize:"clamp(1.6rem,3vw,2.2rem)", fontWeight:900, color:"#0F1F4B", marginBottom:10 }}>
+        Proceso de permuta docente
+      </h1>
+      <p className="au d2" style={{ fontSize:15, color:"#64748B", lineHeight:1.7, maxWidth:620 }}>
+        Orientación basada en la convocatoria pública de referencia para cambios de adscripción
+        por permuta intraestatal en Educación Básica del estado de Yucatán.
+      </p>
+      <div style={{ marginTop:14 }}>
+        <Badge variant="amber"><AlertTriangle size={11}/> Esta información es orientativa. No sustituye la convocatoria oficial ni el trámite ante la autoridad competente.</Badge>
+      </div>
+    </div>
+
+    <h2 className="pdy-serif au d3" style={{ fontSize:"1.3rem", fontWeight:800, color:"#0F1F4B", marginBottom:18 }}>
+      Requisitos clave para participar
+    </h2>
+
+    <div className="req-grid au d4" style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(270px,1fr))", gap:14, marginBottom:40 }}>
+      {REQUISITOS.map((r,i) => (
+        <div key={i} className="card card-hover" style={{ padding:"20px 20px" }}>
+          <div style={{ fontSize:26, marginBottom:10 }}>{r.icon}</div>
+          <div style={{ fontWeight:800, fontSize:15, color:"#0F1F4B", marginBottom:7 }}>{r.titulo}</div>
+          <div style={{ fontSize:13, color:"#64748B", lineHeight:1.6 }}>{r.desc}</div>
+        </div>
+      ))}
+    </div>
+
+    <div className="au d5 card" style={{ padding:"28px 28px", marginBottom:28 }}>
+      <div style={{ display:"flex", gap:12, alignItems:"center", marginBottom:18 }}>
+        <div style={{ width:40, height:40, borderRadius:11, background:"#EFF6FF", display:"flex", alignItems:"center", justifyContent:"center" }}>
+          <FileText size={18} style={{ color:"#2563EB" }}/>
+        </div>
+        <div>
+          <div style={{ fontWeight:800, fontSize:16, color:"#0F1F4B" }}>Documentación orientativa</div>
+          <div style={{ fontSize:12, color:"#94A3B8" }}>Lo que generalmente solicita el proceso oficial</div>
+        </div>
+      </div>
+
+      <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(240px,1fr))", gap:10 }}>
+        {DOCS_ORIENTATIVOS.map((d,i) => (
+          <div key={i} style={{ display:"flex", gap:10, alignItems:"flex-start", background:"#F8FAFC", borderRadius:10, padding:"10px 13px" }}>
+            <CheckCircle size={14} style={{ color:"#2563EB", marginTop:2 }}/>
+            <span style={{ fontSize:13, color:"#475569", lineHeight:1.5 }}>{d}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div className="au d6 card" style={{ padding:"28px 28px", marginBottom:28, background:"linear-gradient(135deg,#F0F9FF,#EFF6FF)" }}>
+      <h3 style={{ fontWeight:800, fontSize:16, color:"#0F1F4B", marginBottom:18 }}>📋 Flujo general del proceso (referencial)</h3>
+      <div style={{ display:"flex", flexDirection:"column", gap:0 }}>
+        {[
+          { n:"01", t:"Identifica un candidato compatible", d:"Usa esta plataforma para encontrar un docente con perfil compatible en nivel, función y sostenimiento." },
+          { n:"02", t:"Contacta y verifica información", d:"Una vez desbloqueado el contacto, comunícate y verifica que ambos cumplan los requisitos antes de avanzar." },
+          { n:"03", t:"Acudan a la zona escolar o supervisión", d:"Inicien el proceso formal con la documentación requerida ante la autoridad inmediata." },
+          { n:"04", t:"Trámite ante la autoridad educativa", d:"La solicitud de permuta se presenta ante la Secretaría de Educación o instancia competente del estado." },
+          { n:"05", t:"Esperar resolución oficial", d:"La autoridad educativa revisa, valida y emite la resolución. Solo entonces la permuta es oficial." },
+        ].map((s,i,arr) => (
+          <div key={i} style={{ display:"flex", gap:16, paddingBottom:i<arr.length-1 ? 18 : 0 }}>
+            <div style={{ display:"flex", flexDirection:"column", alignItems:"center" }}>
+              <div style={{
+                width:36, height:36, borderRadius:"50%",
+                background:"linear-gradient(135deg,#1840A0,#2563EB)",
+                display:"flex", alignItems:"center", justifyContent:"center",
+                color:"white", fontSize:12, fontWeight:800
+              }}>{s.n}</div>
+              {i<arr.length-1 && <div style={{ width:2, flex:1, background:"#DBEAFE", marginTop:4 }}/>}
+            </div>
+            <div style={{ paddingTop:6 }}>
+              <div style={{ fontWeight:700, fontSize:14, color:"#0F1F4B", marginBottom:4 }}>{s.t}</div>
+              <div style={{ fontSize:13, color:"#64748B", lineHeight:1.6 }}>{s.d}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div style={{ background:"#FFF7ED", borderRadius:16, padding:"20px 22px", border:"2px solid #FED7AA", display:"flex", gap:12 }}>
+      <AlertTriangle size={18} style={{ color:"#D97706", marginTop:2 }}/>
+      <div>
+        <div style={{ fontWeight:800, fontSize:14, color:"#92400E", marginBottom:6 }}>Aviso importante</div>
+        <p style={{ fontSize:13, color:"#92400E", lineHeight:1.7, margin:0 }}>
+          La información presentada en esta sección tiene carácter orientativo y se basa en la convocatoria pública de referencia
+          del estado de Yucatán. No constituye dictamen jurídico ni garantía alguna sobre el resultado del trámite.
+          Consulta siempre con las autoridades educativas y tu organismo sindical para información actualizada y oficial.
+        </p>
+      </div>
+    </div>
+  </div>
+);
+
+/* ═══════════════════════════════════════════════════════════════
+   FAQ
+═══════════════════════════════════════════════════════════════ */
+const FAQView = ({ setView }) => {
+  const [open, setOpen] = useState(null);
+
+  return (
+    <div style={{ maxWidth:780, margin:"0 auto", padding:"40px 24px" }}>
+      <SectionHeader eyebrow="Preguntas frecuentes" title="Centro de ayuda" subtitle="Encuentra respuestas rápidas a las dudas más comunes sobre la plataforma y el proceso de permuta." center/>
+
+      <div style={{ display:"flex", flexDirection:"column", gap:10, marginBottom:36 }}>
+        {FAQ_ITEMS.map((item,i) => (
+          <div key={i} className="card" style={{ padding:0, overflow:"hidden" }}>
+            <button
+              onClick={() => setOpen(open===i ? null : i)}
+              style={{
+                width:"100%", padding:"18px 22px", display:"flex",
+                justifyContent:"space-between", alignItems:"center", gap:12,
+                background:open===i ? "#F0F9FF" : "white", border:"none", cursor:"pointer",
+                fontFamily:"'Plus Jakarta Sans',sans-serif", textAlign:"left"
+              }}
+            >
+              <div style={{ display:"flex", gap:12, alignItems:"center", flex:1 }}>
+                <div style={{
+                  width:30, height:30, borderRadius:8,
+                  background:open===i ? "#DBEAFE" : "#F1F5F9",
+                  display:"flex", alignItems:"center", justifyContent:"center",
+                  color:open===i ? "#2563EB" : "#94A3B8", fontSize:12, fontWeight:800
+                }}>
+                  {i+1}
+                </div>
+                <span style={{ fontSize:14, fontWeight:700, color:open===i ? "#1D4ED8" : "#1E293B", lineHeight:1.4 }}>{item.q}</span>
+              </div>
+              <div style={{ color:open===i ? "#2563EB" : "#94A3B8", transform:open===i ? "rotate(180deg)" : "rotate(0)" }}>
+                <ChevronDown size={16}/>
+              </div>
+            </button>
+
+            <div className="faq-answer" style={{ maxHeight:open===i ? 300 : 0, opacity:open===i ? 1 : 0, padding:open===i ? "0 22px 18px" : "0 22px 0" }}>
+              <div style={{ height:1, background:"#F1F5F9", marginBottom:14 }}/>
+              <p style={{ fontSize:14, color:"#475569", lineHeight:1.8, margin:0 }}>{item.a}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="card" style={{ padding:"28px 28px", textAlign:"center", background:"linear-gradient(135deg,#F0F9FF,#EFF6FF)" }}>
+        <div style={{ fontWeight:800, fontSize:16, color:"#0F1F4B", marginBottom:8 }}>¿Tienes una duda específica?</div>
+        <p style={{ fontSize:14, color:"#64748B", lineHeight:1.7, marginBottom:20 }}>
+          Revisa los lineamientos del proceso o inicia tu búsqueda de coincidencias. La plataforma te orienta en cada paso.
+        </p>
+        <div style={{ display:"flex", gap:10, justifyContent:"center", flexWrap:"wrap" }}>
+          <button className="btn-primary" onClick={() => setView("guidelines")} style={{ padding:"11px 22px", fontSize:14 }}>
+            Ver lineamientos
+          </button>
+          <button className="btn-secondary" onClick={() => setView("matches")} style={{ padding:"11px 20px", fontSize:14 }}>
+            Ver coincidencias
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ═══════════════════════════════════════════════════════════════
+   ERROR BOUNDARY
+═══════════════════════════════════════════════════════════════ */
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, errorMessage: "" };
+  }
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true, errorMessage: error?.message || "Error inesperado." };
+  }
+
+  componentDidCatch(error, info) {
+    console.error("Embed error:", error, info);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div style={{
+          padding:24, background:"#fff", border:"1px solid #E2E8F0", borderRadius:16,
+          fontFamily:"Plus Jakarta Sans, sans-serif", color:"#1E293B", maxWidth:900, margin:"24px auto"
+        }}>
+          <h3 style={{ marginTop:0, color:"#B91C1C" }}>Se detectó un error en el embed</h3>
+          <p style={{ lineHeight:1.6 }}>La vista no pudo cargarse correctamente.</p>
+          <pre style={{ marginTop:12, padding:12, borderRadius:12, background:"#F8FAFC", whiteSpace:"pre-wrap", fontSize:12 }}>
+            {this.state.errorMessage}
+          </pre>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ROOT APP
+═══════════════════════════════════════════════════════════════ */
+function PermutaDocenteYucatan() {
+  const [view, setView] = useState("landing");
+  const [toasts, setToasts] = useState([]);
+  const toastId = useRef(0);
+
+  useEffect(() => {
+    const prev = document.getElementById("pdy-styles");
+    if (prev) prev.remove();
+
+    const el = document.createElement("style");
+    el.id = "pdy-styles";
+    el.textContent = GLOBAL_CSS;
+    document.head.appendChild(el);
+
+    return () => {
+      const styleEl = document.getElementById("pdy-styles");
+      if (styleEl) styleEl.remove();
+    };
+  }, []);
+
+  const addToast = (msg, type="info") => {
+    const id = ++toastId.current;
+    setToasts(p => [...p, { id, msg, type }]);
+    setTimeout(() => {
+      setToasts(p => p.filter(t => t.id !== id));
+    }, 3800);
+  };
+
+  const unread = NOTIFICATIONS.filter(n => n.unread).length;
+
+  return (
+    <div className="pdy">
+      <Nav view={view} setView={setView} unread={unread}/>
+      {view==="landing" && <LandingPage setView={setView}/>}
+      {view==="onboarding" && <OnboardingFlow setView={setView} addToast={addToast}/>}
+      {view==="matches" && <MatchesView setView={setView} addToast={addToast}/>}
+      {view==="guidelines" && <GuidelinesView/>}
+      {view==="faq" && <FAQView setView={setView}/>}
+      <Toast toasts={toasts}/>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("permuta-docente-yucatan-root"));
+root.render(
+  <ErrorBoundary>
+    <PermutaDocenteYucatan />
+  </ErrorBoundary>
+);
+</script>
